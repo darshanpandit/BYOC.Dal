@@ -31,8 +31,8 @@ Let us check the lab data. Below is a controlled comparison of common toast/carb
 | **Avocado** (½ medium) | 75 g | 120 kcal | 1.5 g | 11 g | 5 g | **1.3 g** | ₹90 / $1.00 |
 | **Peanut Butter** (standard) | 32 g (2 tbsp) | 190 kcal | 7.5 g | 16 g | 2 g | **3.9 g** | ₹16 / $0.25 |
 | **Peanut Butter** (scaled to 16 g protein) | 68 g (~4.3 tbsp) | **405 kcal** | 16.0 g | **34 g** | 4.3 g | **3.9 g** | ₹34 / $0.55 |
-| **Engineered Dal Matrix** *(60 g dry legume + 1 tsp oil + flavor/crunch)* | ~160 g cooked | **295 kcal** | **16.5 g** | 7.5 g | **10.5 g** | **5.6 g** | **₹26 / $0.85** |
-| **Engineered Dal Matrix + 2 slices whole-wheat toast** *(Full Meal)* | ~225 g | **455 kcal** | **22.5 g** | 9.5 g | **14.5 g** | **4.9 g** | **₹38 / $1.35** |
+| **`BYOC.Dal` Legume Module** *(60 g dry legume + 1 tsp oil + flavor/crunch)* | ~160 g cooked | **295 kcal** | **16.5 g** | 7.5 g | **10.5 g** | **5.6 g** | **₹26 / $0.85** |
+| **`BYOC.Dal` Module + 2 slices whole-wheat toast** *(Full Meal)* | ~225 g | **455 kcal** | **22.5 g** | 9.5 g | **14.5 g** | **4.9 g** | **₹38 / $1.35** |
 
 Your cousin was right—*for the wrong conclusion*.
 
@@ -84,7 +84,7 @@ Every base module in this book is therefore engineered to a single default physi
 
 ## 1.3 The Five-Layer Meal Architecture
 
-Inspired by Samin Nosrat's *Salt, Fat, Acid, Heat* (2017) and Nik Sharma's *The Flavor Equation* (2020), we discard the idea of memorizing 100 unrelated recipes. Instead, every meal in *The Dal Matrix* is assembled from **five orthogonal layers**:
+Inspired by Samin Nosrat's *Salt, Fat, Acid, Heat* (2017) and Nik Sharma's *The Flavor Equation* (2020), we discard the idea of memorizing 100 unrelated recipes. Instead, every meal in *BYOC.Dal* is assembled from **five orthogonal layers**:
 
 ```text
   [ Layer 4: CRUNCH & ACID ]   ← Sound, contrast, brightness (sev, peanuts, papad, lime, pickle)

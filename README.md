@@ -1,5 +1,5 @@
-# The Dal Matrix
-### *A Modular Lab Manual for Indian Legume Engineering, Regional Flavor Pairing, and Freezer-to-Microwave Meals*
+# BYOC.Dal
+### *Bring Your Own Carb: A Modular Lab Manual for Indian Legume Engineering, Regional Flavor Pairing, and Freezer-to-Microwave Meals*
 
 > **The Premise:** Bring Your Own Carb. We engineered the other half.
 
@@ -17,9 +17,10 @@ By treating **legume variety × cooking method** as a deliberate **texture toolk
 
 ## Interactive Companion & Compiled Book Editions
 
+- **Live Website (GitHub Pages):** https://darshanpandit.github.io/BYOC.Dal/
 - **Interactive Lego Meal Generator (Offline Web App):** [lego-meal-generator.html](lego-meal-generator.html)
-- **Print-Ready PDF Edition (6.5" × 9.25" Trade Monograph):** [The_Dal_Matrix.pdf](dist/The_Dal_Matrix.pdf)
-- **E-Reader EPUB 3 Edition (Kindle / Apple Books / Calibre):** [The_Dal_Matrix.epub](dist/The_Dal_Matrix.epub)
+- **Print-Ready PDF Edition (6.5" × 9.25" Trade Monograph):** [BYOC_Dal.pdf](dist/BYOC_Dal.pdf)
+- **E-Reader EPUB 3 Edition (Kindle / Apple Books / Calibre):** [BYOC_Dal.epub](dist/BYOC_Dal.epub)
 - **Build Script (Re-compile anytime after editing chapters):** [build_book.py](build_book.py)
 
 ---

@@ -27,7 +27,7 @@ Every carbohydrate vessel has a distinct **moisture tolerance**, **load-bearing 
 - **Best Textures:** **`T4 Crisp Crumble`** and **`T2 Rustic Smash`** (God-tier handheld stability!).
 
 ### 3. The 3-Minute "Protein Masala Dosa" (Using Packaged / Homemade Batter)
-- **Why This Changes Lives:** A plain dosa is delicious, crisp, and almost pure fermented carb—and boiling/tempering traditional potato *bhaji* takes 30 minutes and adds *more* starch. Replacing potato *bhaji* with a thawed Dal Matrix module turns a 3-minute dosa into a **22 g complete-protein powerhouse**!
+- **Why This Changes Lives:** A plain dosa is delicious, crisp, and almost pure fermented carb—and boiling/tempering traditional potato *bhaji* takes 30 minutes and adds *more* starch. Replacing potato *bhaji* with a thawed `BYOC.Dal` module turns a 3-minute dosa into a **22 g complete-protein powerhouse**!
 - **The Tawa-Microwave Sync:**
   1. Microwave your frozen lentil slab (`75 sec`) and stir in its flavor engine *first* so it sits ready beside the stove.
   2. Spread dosa batter thin on a hot tawa, drizzle ½ tsp oil/ghee.

@@ -1,4 +1,4 @@
-name: Deploy The Dal Matrix to GitHub Pages
+name: Deploy BYOC.Dal to GitHub Pages
 
 on:
   push:

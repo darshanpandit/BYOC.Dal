@@ -1,7 +1,7 @@
 # Part VII: The 45-Minute Sunday Prep & Commercial Frozen-Kit Blueprint
 ### *Part A: How One Student Preps 10 Meals in 45 Minutes · Part B: How to Ship It at Scale*
 
-> *"Great ideas die in execution friction. This chapter turns The Dal Matrix into two concrete operating systems: a choreographed Sunday kitchen run, and a commercial frozen-food spec sheet."*
+> *"Great ideas die in execution friction. This chapter turns BYOC.Dal into two concrete operating systems: a choreographed Sunday kitchen run, and a commercial frozen-food spec sheet."*
 
 ---
 
@@ -66,7 +66,7 @@ A disorganized freezer is where good meal prep goes to turn into unidentified br
 
 ---
 
-## 7.3 Commercial Blueprint: Shipping *The Dal Matrix* as Pre-Packed Frozen Kits
+## 7.3 Commercial Blueprint: Shipping *BYOC.Dal* as Pre-Packed Frozen Kits
 
 Everything in this cookbook was deliberately engineered so it can cross the bridge from **home meal-prep manual** to a **real CPG / Q-Commerce frozen food brand** (*think: the high-protein, regional Indian vegetarian equivalent of frozen ramen or Prasuma momo kits—sold BYOC*).
 

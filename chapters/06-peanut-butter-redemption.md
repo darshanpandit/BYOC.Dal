@@ -83,7 +83,7 @@ Every build below takes **under 120 seconds**, uses **one bowl and one spoon**, 
 
 ---
 
-## 6.3 Quick Decision Tree: Dal Matrix vs. PB Redemption
+## 6.3 Quick Decision Tree: `BYOC.Dal` vs. PB Redemption
 
-- **Have 90 seconds + a frozen Dal Matrix slab?** Eat a **Regional Legume Protocol (Part V)**—maximum protein-per-calorie, 10+ g fiber, zero palate fatigue.
+- **Have 90 seconds + a frozen `BYOC.Dal` slab?** Eat a **Regional Legume Protocol (Part V)**—maximum protein-per-calorie, 10+ g fiber, zero palate fatigue.
 - **Freezer empty at 11:30 PM, craving dessert, or traveling with only a jar and a spoon?** Deploy **Part VI**—volumetrically stretched so you still wake up feeling light and your cousin still nods in grudging respect.

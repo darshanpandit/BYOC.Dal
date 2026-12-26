@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Build 'The Dal Matrix' complete distribution suite:
-  1. dist/The_Dal_Matrix.html        (Print manuscript HTML)
-  2. dist/The_Dal_Matrix.pdf         (Print-ready 6.5" x 9.25" trade PDF via Chrome)
-  3. dist/The_Dal_Matrix.epub        (XML-validated EPUB 3 e-book)
+Build 'BYOC.Dal' complete distribution suite:
+  1. dist/BYOC_Dal.html              (Print manuscript HTML)
+  2. dist/BYOC_Dal.pdf               (Print-ready 6.5" x 9.25" trade PDF via Chrome)
+  3. dist/BYOC_Dal.epub              (XML-validated EPUB 3 e-book)
   4. docs/                           (Complete GitHub Pages static site:
                                       index.html, book.html, generator.html,
-                                      downloads/The_Dal_Matrix.{pdf,epub}, .nojekyll)
+                                      downloads/BYOC_Dal.{pdf,epub}, .nojekyll)
 """
 from __future__ import annotations
 
@@ -31,11 +31,11 @@ DOCS_DL_DIR = DOCS_DIR / "downloads"
 DIST_DIR.mkdir(parents=True, exist_ok=True)
 DOCS_DL_DIR.mkdir(parents=True, exist_ok=True)
 
-BOOK_TITLE = "The Dal Matrix"
-BOOK_SUBTITLE = "A Modular Lab Manual for Indian Legume Engineering, Regional Flavor Pairing, and Freezer-to-Microwave Meals"
+BOOK_TITLE = "BYOC.Dal"
+BOOK_SUBTITLE = "Bring Your Own Carb: A Modular Lab Manual for Indian Legume Engineering, Regional Flavor Pairing, and Freezer-to-Microwave Meals"
 BOOK_AUTHOR = "Darshan Pandit"
 BOOK_TAGLINE = "Bring Your Own Carb. We Engineered the Other Half."
-REPO_URL = "https://github.com/darshanpandit/the-dal-matrix"
+REPO_URL = "https://github.com/darshanpandit/BYOC.Dal"
 
 CHAPTER_ORDER = [
     ("01-manifesto-and-lab-science.md", "Part I: The Manifesto & The Lab Manual", "Core Lab"),
@@ -376,7 +376,7 @@ def md_to_xhtml(md: str, chapter_id: str, mode: str = "pdf") -> str:
     return "\n".join(out)
 
 
-COVER_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 925" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Dal Matrix Book Cover">
+COVER_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 925" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="BYOC.Dal Book Cover">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#1a1410"/>
@@ -397,41 +397,40 @@ COVER_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 925" wid
     <line x1="0" y1="790" x2="650" y2="790"/>
   </g>
   <rect x="65" y="72" width="110" height="6" rx="3" fill="url(#accent)"/>
-  <text x="65" y="106" fill="#f59e0b" font-family="Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="3">A CULINARY SYSTEMS MONOGRAPH</text>
-  <text x="65" y="215" fill="#faf5ee" font-family="Inter Display, Inter, sans-serif" font-size="76" font-weight="900" letter-spacing="-2">THE DAL</text>
-  <text x="65" y="295" fill="#ea580c" font-family="Inter Display, Inter, sans-serif" font-size="76" font-weight="900" letter-spacing="-2">MATRIX</text>
-  <text x="65" y="346" fill="#e5d8c8" font-family="Bitstream Charter, Georgia, serif" font-size="21" font-style="italic">Modular Indian Legume Engineering, Regional</text>
-  <text x="65" y="376" fill="#e5d8c8" font-family="Bitstream Charter, Georgia, serif" font-size="21" font-style="italic">Flavor Pairing &amp; Freezer-to-Microwave Meals</text>
-  <g transform="translate(65, 425)">
-    <rect x="0" y="0" width="122" height="82" rx="10" fill="#2f2018" stroke="#ea580c" stroke-width="2"/>
-    <text x="14" y="30" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T1</text>
-    <text x="14" y="54" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Silky Whip</text>
-    <text x="14" y="71" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Hummus velvet</text>
+  <text x="65" y="106" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" letter-spacing="2.5">BRING YOUR OWN CARB · LAB MANUAL</text>
+  <text x="65" y="224" fill="#faf5ee" font-family="Inter Display, Inter, sans-serif" font-size="88" font-weight="900" letter-spacing="-2.5">BYOC<tspan fill="#ea580c">.Dal</tspan></text>
+  <text x="65" y="280" fill="#e5d8c8" font-family="Bitstream Charter, Georgia, serif" font-size="22" font-style="italic">Modular Indian Legume Engineering, Regional</text>
+  <text x="65" y="312" fill="#e5d8c8" font-family="Bitstream Charter, Georgia, serif" font-size="22" font-style="italic">Flavor Pairing &amp; Freezer-to-Microwave Meals</text>
+  <g transform="translate(65, 390)">
+    <rect x="0" y="0" width="122" height="86" rx="10" fill="#2f2018" stroke="#ea580c" stroke-width="2"/>
+    <text x="14" y="31" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T1</text>
+    <text x="14" y="56" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Silky Whip</text>
+    <text x="14" y="74" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Hummus velvet</text>
 
-    <rect x="134" y="0" width="122" height="82" rx="10" fill="#3a2316" stroke="#f59e0b" stroke-width="2"/>
-    <text x="148" y="30" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T2</text>
-    <text x="148" y="54" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Rustic Smash</text>
-    <text x="148" y="71" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">All-purpose MVP</text>
+    <rect x="134" y="0" width="122" height="86" rx="10" fill="#3a2316" stroke="#f59e0b" stroke-width="2"/>
+    <text x="148" y="31" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T2</text>
+    <text x="148" y="56" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Rustic Smash</text>
+    <text x="148" y="74" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">All-purpose MVP</text>
 
-    <rect x="268" y="0" width="122" height="82" rx="10" fill="#2f2018" stroke="#65a30d" stroke-width="2"/>
-    <text x="282" y="30" fill="#a3e635" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T3</text>
-    <text x="282" y="54" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Al-Dente</text>
-    <text x="282" y="71" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Bouncy chaat</text>
+    <rect x="268" y="0" width="122" height="86" rx="10" fill="#2f2018" stroke="#65a30d" stroke-width="2"/>
+    <text x="282" y="31" fill="#a3e635" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T3</text>
+    <text x="282" y="56" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Al-Dente</text>
+    <text x="282" y="74" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Bouncy chaat</text>
 
-    <rect x="402" y="0" width="122" height="82" rx="10" fill="#2f2018" stroke="#d97706" stroke-width="2"/>
-    <text x="416" y="30" fill="#fbbf24" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T4</text>
-    <text x="416" y="54" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Crisp Crumble</text>
-    <text x="416" y="71" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Dry bhuna bite</text>
+    <rect x="402" y="0" width="122" height="86" rx="10" fill="#2f2018" stroke="#d97706" stroke-width="2"/>
+    <text x="416" y="31" fill="#fbbf24" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T4</text>
+    <text x="416" y="56" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Crisp Crumble</text>
+    <text x="416" y="74" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Dry bhuna bite</text>
   </g>
-  <rect x="65" y="560" width="520" height="86" rx="10" fill="#231914" stroke="#4d392d" stroke-width="1.5"/>
-  <text x="85" y="592" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">THE 5-LAYER LEGO ARCHITECTURE</text>
-  <text x="85" y="622" fill="#faf5ee" font-family="DejaVu Sans Mono, monospace" font-size="14">BYOC Carb + Barrier + Dal (T1–T4) + Flavor + Crunch</text>
-  <text x="65" y="698" fill="#e5d8c8" font-family="Inter, sans-serif" font-size="14.5" font-weight="700">10 INDIAN REGIONS · 30 LEGUME PROTOCOLS · 6 PB BUILDS</text>
-  <text x="65" y="726" fill="#b7a492" font-family="Inter, sans-serif" font-size="13">Mumbai · Maharashtra · Bengaluru · Chennai · Delhi</text>
-  <text x="65" y="748" fill="#b7a492" font-family="Inter, sans-serif" font-size="13">Gujarat · Bengal · Hyderabad/Andhra · Kerala · Northeast</text>
-  <rect x="65" y="815" width="520" height="2" fill="#4d392d"/>
-  <text x="65" y="855" fill="#faf5ee" font-family="Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="0.5">Bring Your Own Carb. We Engineered the Other Half.</text>
-  <text x="65" y="882" fill="#9c8978" font-family="DejaVu Sans Mono, monospace" font-size="12">DUAL EDITION (INDIA ₹ / ABROAD $) · FREEZER-TO-MICROWAVE SPEC</text>
+  <rect x="65" y="545" width="520" height="88" rx="10" fill="#231914" stroke="#4d392d" stroke-width="1.5"/>
+  <text x="85" y="578" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">THE 5-LAYER LEGO ARCHITECTURE</text>
+  <text x="85" y="609" fill="#faf5ee" font-family="DejaVu Sans Mono, monospace" font-size="14">BYOC Carb + Barrier + Dal (T1–T4) + Flavor + Crunch</text>
+  <text x="65" y="694" fill="#e5d8c8" font-family="Inter, sans-serif" font-size="14.5" font-weight="700">10 INDIAN REGIONS · 30 LEGUME PROTOCOLS · 6 PB BUILDS</text>
+  <text x="65" y="722" fill="#b7a492" font-family="Inter, sans-serif" font-size="13">Mumbai · Maharashtra · Bengaluru · Chennai · Delhi</text>
+  <text x="65" y="744" fill="#b7a492" font-family="Inter, sans-serif" font-size="13">Gujarat · Bengal · Hyderabad/Andhra · Kerala · Northeast</text>
+  <rect x="65" y="812" width="520" height="2" fill="#4d392d"/>
+  <text x="65" y="852" fill="#faf5ee" font-family="Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="0.5">Bring Your Own Carb. We Engineered the Other Half.</text>
+  <text x="65" y="880" fill="#9c8978" font-family="DejaVu Sans Mono, monospace" font-size="12">DUAL EDITION (INDIA ₹ / ABROAD $) · FREEZER-TO-MICROWAVE SPEC</text>
 </svg>"""
 
 
@@ -440,7 +439,7 @@ PRINT_CSS = """
   size: 6.5in 9.25in;
   margin: 0.72in 0.65in 0.75in 0.65in;
   @top-left {
-    content: "THE DAL MATRIX";
+    content: "BYOC.DAL";
     font-family: "Inter", sans-serif;
     font-size: 7.5pt;
     font-weight: 700;
@@ -448,7 +447,7 @@ PRINT_CSS = """
     color: #8c7a6b;
   }
   @top-right {
-    content: "MODULAR INDIAN LEGUME MANUAL";
+    content: "BRING YOUR OWN CARB · LEGUME LAB MANUAL";
     font-family: "Inter", sans-serif;
     font-size: 7.5pt;
     letter-spacing: 0.08em;
@@ -568,8 +567,8 @@ def build_pdf() -> Path:
 </body>
 </html>"""
 
-    html_path = DIST_DIR / "The_Dal_Matrix.html"
-    pdf_path = DIST_DIR / "The_Dal_Matrix.pdf"
+    html_path = DIST_DIR / "BYOC_Dal.html"
+    pdf_path = DIST_DIR / "BYOC_Dal.pdf"
     html_path.write_text(full_html, encoding="utf-8")
 
     chrome_profile = "/tmp/chrome-dal-matrix-pdf"
@@ -593,8 +592,8 @@ def build_pdf() -> Path:
 
 def build_epub() -> Path:
     print("2/3 Building EPUB 3 Edition...")
-    epub_path = DIST_DIR / "The_Dal_Matrix.epub"
-    book_uuid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_DNS, 'the-dal-matrix.cookbook.v1')}"
+    epub_path = DIST_DIR / "BYOC_Dal.epub"
+    book_uuid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_DNS, 'byoc.dal.cookbook.v1')}"
     modified = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     files_to_validate: dict[str, str] = {}
@@ -848,13 +847,13 @@ def nav_header(active: str) -> str:
 
     return f"""<header class="topbar">
   <div class="topbar-inner">
-    <a href="index.html" class="brand"><span class="brand-dot" aria-hidden="true"></span>THE DAL MATRIX</a>
+    <a href="index.html" class="brand"><span class="brand-dot" aria-hidden="true"></span>BYOC<span style="color:var(--primary)">.Dal</span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html"{cur("home")}>Home</a>
       <a href="book.html"{cur("book")}>Read the Book</a>
       <a href="generator.html"{cur("gen")}>Lego Generator</a>
-      <a href="downloads/The_Dal_Matrix.pdf" download>PDF</a>
-      <a href="downloads/The_Dal_Matrix.epub" download>EPUB</a>
+      <a href="downloads/BYOC_Dal.pdf" download>PDF</a>
+      <a href="downloads/BYOC_Dal.epub" download>EPUB</a>
       <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">☾ Dark</button>
     </nav>
   </div>
@@ -935,8 +934,8 @@ def build_static_site(pdf_path: Path, epub_path: Path) -> Path:
         <div class="cta-row">
           <a href="generator.html" class="btn btn-primary">Launch Lego Meal Generator</a>
           <a href="book.html" class="btn">Read Full Book Online</a>
-          <a href="downloads/The_Dal_Matrix.pdf" download class="btn">Download PDF</a>
-          <a href="downloads/The_Dal_Matrix.epub" download class="btn">Download EPUB</a>
+          <a href="downloads/BYOC_Dal.pdf" download class="btn">Download PDF</a>
+          <a href="downloads/BYOC_Dal.epub" download class="btn">Download EPUB</a>
         </div>
         <div class="stats-strip">
           <div class="stat"><strong>10</strong><span>Indian Regions</span></div>
@@ -949,7 +948,7 @@ def build_static_site(pdf_path: Path, epub_path: Path) -> Path:
     </section>
 
     <section aria-labelledby="pillars-head">
-      <h2 id="pillars-head" style="font-size:1.3rem;margin:0 0 0.5rem;">Why The Dal Matrix Works</h2>
+      <h2 id="pillars-head" style="font-size:1.3rem;margin:0 0 0.5rem;">Why BYOC.Dal Works</h2>
       <div class="pillars">
         <article class="pillar">
           <h3>Legumes as the Indian Avocado</h3>
@@ -1093,7 +1092,7 @@ def build_static_site(pdf_path: Path, epub_path: Path) -> Path:
     </main>
   </div>
   <footer class="site-footer">
-    <strong>{BOOK_TITLE}</strong> · <a href="generator.html">Try the Lego Meal Generator</a> · <a href="downloads/The_Dal_Matrix.pdf" download>Download PDF</a> · <a href="downloads/The_Dal_Matrix.epub" download>Download EPUB</a>
+    <strong>{BOOK_TITLE}</strong> · <a href="generator.html">Try the Lego Meal Generator</a> · <a href="downloads/BYOC_Dal.pdf" download>Download PDF</a> · <a href="downloads/BYOC_Dal.epub" download>Download EPUB</a>
   </footer>
   <script>
     {THEME_TOGGLE_JS}

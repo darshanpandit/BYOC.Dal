@@ -7,7 +7,7 @@
 
 ## 2.1 The Core Idea: Legumes Are Mechanical Materials
 
-In Western baking, Michael Ruhlman's *Ratio* (2009) showed that bread, pasta, and pie dough are just different hydration ratios of the same flour and water. In *The Dal Matrix*, the exact same principle applies to Indian legumes.
+In Western baking, Michael Ruhlman's *Ratio* (2009) showed that bread, pasta, and pie dough are just different hydration ratios of the same flour and water. In *BYOC.Dal*, the exact same principle applies to Indian legumes.
 
 A dry legume is a compressed capsule of **protein (~21–26%)**, **amylose/amylopectin starch (~55–62%)**, **soluble and insoluble fiber (~11–18%)**, and a **pectin-bound seed coat**. How you manipulate just **four control variables** determines whether you end up with hummus-smooth velvet or meaty pan-seared crumbles:
 
@@ -77,7 +77,7 @@ Real lab students forget to soak beans. Here are three scientifically validated 
 
 1. **The Quick-Boil Soak (Works for *Chana, Rajma, Matar, Kala Chana*):** Boil dry rinsed beans in 3× water for **2 minutes**, turn off heat, cover tightly, and let sit **45–60 minutes**. Discard the water, rinse, and pressure-cook normally. Achieves ~85% of an overnight soak's hydration and oligosaccharide leaching.
 2. **The Hulled Fast-Track (Zero Soaking Needed):** Keep **Red *Masoor***, **Yellow *Moong***, and **Yellow Split Peas** permanently stocked. All three go from dry bag to frozen slabs in **under 25 minutes total**—even in a single saucepan with no pressure cooker.
-3. **The Canned-Legume Abroad Hack (5-Minute Base):** If you live in the US, UK, or EU and have zero time, one `400 g` (15 oz) can of **chickpeas, kidney beans, black-eyed peas, or brown lentils** yields `~240 g` drained cooked legumes (~1.5 generous Dal Matrix servings!). Rinse off the salty aquafaba thoroughly, warm in a pan with `1½ tsp` oil + `¼ tsp` *hing* + `½ tsp` ginger + spices for **3 minutes**, mash to `T2` or sear to `T4`, and you are done.
+3. **The Canned-Legume Abroad Hack (5-Minute Base):** If you live in the US, UK, or EU and have zero time, one `400 g` (15 oz) can of **chickpeas, kidney beans, black-eyed peas, or brown lentils** yields `~240 g` drained cooked legumes (~1.5 generous `BYOC.Dal` servings!). Rinse off the salty aquafaba thoroughly, warm in a pan with `1½ tsp` oil + `¼ tsp` *hing* + `½ tsp` ginger + spices for **3 minutes**, mash to `T2` or sear to `T4`, and you are done.
 
 ---
 
