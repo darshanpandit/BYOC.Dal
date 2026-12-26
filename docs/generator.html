@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dal Matrix — Offline Lego Meal Generator</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --border: #e5ded3;
+      --fg: #1d1915;
+      --muted: #665d53;
+      --primary: #c2410c;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --radius: 12px;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1e1a17;
+        --border: #332c26;
+        --fg: #f5efe7;
+        --muted: #a99d90;
+        --primary: #ea580c;
+        --primary-fg: #ffffff;
+        --success: #4ade80;
+        --warning: #fbbf24;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+      border: 0 !important; white-space: nowrap !important;
+    }
+    .shell { max-inline-size: 1160px; margin-inline: auto; padding: 1.25rem; display: grid; gap: 1.25rem; }
+    .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-block-end: 1rem; border-block-end: 1px solid var(--border); }
+    .eyebrow { margin: 0; font-size: 0.75rem; font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); font-weight: 700; }
+    h1 { margin: 0.15rem 0 0; font-size: clamp(1.35rem, 2.5vw, 1.8rem); letter-spacing: -0.02em; }
+    .lead { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .main-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start; }
+    @media (min-width: 920px) { .main-grid { grid-template-columns: 5fr 7fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem; display: grid; gap: 0.9rem; min-inline-size: 0; }
+    .stack { display: grid; gap: 1rem; min-inline-size: 0; }
+    fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+    legend, .field-label { font-size: 0.78rem; font-weight: 700; color: var(--fg); display: block; margin-block-end: 0.25rem; }
+    .seg-group { display: inline-flex; border: 1px solid var(--border); background: var(--card); border-radius: 9px; padding: 3px; gap: 2px; }
+    .seg-label { padding: 0.4rem 0.7rem; min-block-size: 36px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; border: 2px solid transparent; }
+    .seg-label:has(> input:checked) { background: color-mix(in srgb, var(--primary) 15%, var(--card)); border-color: var(--primary); color: var(--primary); }
+    .btn { font: inherit; font-size: 0.8rem; font-weight: 600; min-block-size: 40px; padding: 0.5rem 0.9rem; border-radius: 9px; cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--fg); display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn:hover { opacity: 0.9; }
+    :where(button, select, input):focus-visible, .choice-card:has(> input:focus-visible), .seg-label:has(> input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+    select { font: inherit; font-size: max(0.88rem, 1em); width: 100%; min-block-size: 44px; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .choice-card { border: 2px solid var(--border); border-radius: 9px; padding: 0.55rem 0.65rem; min-block-size: 46px; display: flex; align-items: flex-start; gap: 0.45rem; cursor: pointer; font-size: 0.78rem; background: var(--bg); }
+    .choice-card:has(> input:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
+    .choice-card input { accent-color: var(--primary); margin-top: 2px; }
+    .muted { color: var(--muted); }
+    .protocol-wrap { container: protocol / inline-size; min-inline-size: 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .detail-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    @container protocol (inline-size > 520px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi { border: 1px solid var(--border); background: var(--bg); border-radius: 9px; padding: 0.65rem 0.75rem; }
+    .kpi-val { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 1.15rem; font-weight: 800; margin: 0.15rem 0; }
+    .kpi-primary { color: var(--primary); }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block-end: 0.4rem; }
+    .badge { font-family: ui-monospace, monospace; font-size: 0.72rem; padding: 0.18rem 0.5rem; border-radius: 6px; border: 1px solid var(--border); font-weight: 700; }
+    .badge-solid { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .alert { border-radius: 9px; padding: 0.6rem 0.8rem; font-size: 0.8rem; border: 1px solid var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--bg)); }
+    .alert-warn { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 12%, var(--bg)); }
+    .layers { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; font-size: 0.8rem; }
+    .layers li { display: grid; grid-template-columns: 1fr; gap: 0.2rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+    @media (min-width: 560px) { .layers li { grid-template-columns: 165px 1fr; gap: 0.6rem; } }
+    .layer-tag { font-family: ui-monospace, monospace; font-weight: 700; color: var(--primary); }
+    .subbox { border: 1px solid var(--border); border-radius: 9px; background: var(--bg); padding: 0.8rem; display: grid; gap: 0.5rem; font-size: 0.8rem; }
+    .subbox h3, .sec-h3 { margin: 0; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); }
+    .subbox ol { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.4rem; }
+    .subbox dl { margin: 0; display: grid; gap: 0.35rem; }
+    .subbox dt { display: inline; font-weight: 700; }
+    .subbox dd { display: inline; margin: 0; color: var(--muted); }
+    .bp-scroll { max-block-size: 390px; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; display: grid; gap: 0.4rem; }
+    .bp-item { width: 100%; text-align: left; font: inherit; font-size: 0.8rem; min-block-size: 44px; padding: 0.55rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; cursor: pointer; }
+    .bp-item[aria-pressed="true"] { border: 2px solid var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { padding: 0.45rem 0.4rem; border-block-end: 1px solid var(--border); }
+    th { text-align: left; color: var(--muted); font-weight: 600; }
+    .num { text-align: right; font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .row-hi { font-weight: 700; color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, transparent); }
+    [hidden] { display: none !important; }
+  
+    .topbar { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(10px); border-block-end: 1px solid var(--border); }
+    .topbar-inner { max-inline-size: 1160px; margin-inline: auto; padding: 0.7rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 900; font-size: 1rem; color: var(--fg); text-decoration: none; letter-spacing: -0.02em; }
+    .brand-dot { inline-size: 10px; block-size: 10px; border-radius: 3px; background: var(--primary); display: inline-block; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .nav-links a, .theme-btn { font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--fg); text-decoration: none; padding: 0.45rem 0.75rem; min-block-size: 38px; border-radius: 8px; display: inline-flex; align-items: center; border: 1px solid transparent; background: transparent; cursor: pointer; }
+    .nav-links a:hover, .theme-btn:hover { background: color-mix(in srgb, var(--primary) 10%, var(--card)); }
+    .nav-links a[aria-current="page"] { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
+    .theme-btn { border-color: var(--border); }
+    :root[data-theme="dark"] { --bg: #141210; --card: #1e1a17; --border: #332c26; --fg: #f5efe7; --muted: #a99d90; --primary: #ea580c; --primary-fg: #ffffff; --success: #4ade80; --warning: #fbbf24; }
+    :root[data-theme="light"] { --bg: #faf8f4; --card: #ffffff; --border: #e5ded3; --fg: #1d1915; --muted: #665d53; --primary: #c2410c; --primary-fg: #ffffff; --success: #15803d; --warning: #b45309; }
+    
+  </style>
+</head>
+<body>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-dot" aria-hidden="true"></span>THE DAL MATRIX</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="book.html">Read the Book</a>
+      <a href="generator.html" aria-current="page">Lego Generator</a>
+      <a href="downloads/The_Dal_Matrix.pdf" download>PDF</a>
+      <a href="downloads/The_Dal_Matrix.epub" download>EPUB</a>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">☾ Dark</button>
+    </nav>
+  </div>
+</header>
+  <a href="#main-builder" class="visually-hidden">Skip to Meal Generator</a>
+  <div class="shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">The Dal Matrix · Offline Interactive Companion</p>
+        <h1>Lego Meal Generator</h1>
+        <p class="lead">8 Legumes × 4 Textures × 10 Indian Regional Engines × 6 BYOC Carbs + All 36 Book Blueprints</p>
+      </div>
+      <div class="toolbar">
+        <fieldset class="seg-group" aria-label="Currency">
+          <legend class="visually-hidden">Currency</legend>
+          <label class="seg-label"><input type="radio" name="currency" value="INR" checked class="visually-hidden" /><span>India (₹)</span></label>
+          <label class="seg-label"><input type="radio" name="currency" value="USD" class="visually-hidden" /><span>Abroad ($)</span></label>
+        </fieldset>
+        <button type="button" id="randomize-btn" class="btn btn-primary"><span aria-hidden="true">🎲</span> Randomize Lego</button>
+      </div>
+    </header>
+
+    <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="main-builder" tabindex="-1" class="main-grid">
+      <div class="stack">
+        <section class="panel">
+          <fieldset>
+            <legend>Builder Mode</legend>
+            <div class="grid-2">
+              <label class="choice-card"><input type="radio" name="builder-mode" value="freestyle" checked /><span><strong>Freestyle Lego</strong></span></label>
+              <label class="choice-card"><input type="radio" name="builder-mode" value="blueprints" /><span><strong>36 Book Blueprints</strong></span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <form id="freestyle-panel" class="panel" aria-labelledby="f-head">
+          <h2 id="f-head" style="margin:0;font-size:0.95rem;">Configure Your 5 Layers</h2>
+          <div>
+            <label for="legume-select" class="field-label">1. Legume Base (60 g dry / ~155 g cooked)</label>
+            <select id="legume-select" name="legume"></select>
+          </div>
+          <fieldset>
+            <legend>2. Engineered Texture Class</legend>
+            <div class="grid-2">
+              <label class="choice-card"><input type="radio" name="texture" value="T1" /><span><strong>T1 · Silky Whip</strong><br><span class="muted">Hummus velvet</span></span></label>
+              <label class="choice-card"><input type="radio" name="texture" value="T2" checked /><span><strong>T2 · Rustic Smash</strong><br><span class="muted">All-purpose MVP</span></span></label>
+              <label class="choice-card"><input type="radio" name="texture" value="T3" /><span><strong>T3 · Al-Dente</strong><br><span class="muted">Bouncy chaat</span></span></label>
+              <label class="choice-card"><input type="radio" name="texture" value="T4" /><span><strong>T4 · Crisp Crumble</strong><br><span class="muted">Dry bhuna bite</span></span></label>
+            </div>
+          </fieldset>
+          <div>
+            <label for="region-select" class="field-label">3. Regional Flavor Engine (10 Regions)</label>
+            <select id="region-select" name="region"></select>
+          </div>
+          <div>
+            <label for="carb-select" class="field-label">4. BYOC Carb Vessel</label>
+            <select id="carb-select" name="carb"></select>
+          </div>
+          <fieldset>
+            <legend>5. Optional Protein / Barrier Booster</legend>
+            <div class="grid-2">
+              <label class="choice-card"><input type="radio" name="booster" value="none" checked /><span>Standard Barrier</span></label>
+              <label class="choice-card"><input type="radio" name="booster" value="yogurt" /><span>+Greek Yogurt (+6g P)</span></label>
+              <label class="choice-card"><input type="radio" name="booster" value="sattu" /><span>+Sattu/Dalia (+4.5g P)</span></label>
+              <label class="choice-card"><input type="radio" name="booster" value="paneer" /><span>+Paneer/Tofu (+8.5g P)</span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <section id="blueprints-panel" hidden class="panel" aria-labelledby="bp-head">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 id="bp-head" style="margin:0;font-size:0.95rem;">Signature Book Blueprints</h2>
+            <span id="bp-count" class="muted" style="font-size:0.78rem;font-family:ui-monospace,monospace;">36 builds</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="bp-region-filter" class="field-label">Filter Region</label>
+              <select id="bp-region-filter"><option value="ALL">All 10 Regions + PB (36)</option></select>
+            </div>
+            <div>
+              <label for="bp-carb-override" class="field-label">Test on BYOC Carb</label>
+              <select id="bp-carb-override"></select>
+            </div>
+          </div>
+          <div id="bp-list" class="bp-scroll"></div>
+        </section>
+      </div>
+
+      <div class="protocol-wrap">
+        <article class="panel">
+          <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.75rem;padding-block-end:0.8rem;border-block-end:1px solid var(--border);">
+            <div>
+              <div class="badges">
+                <span id="out-badge-code" class="badge badge-solid">LEGO</span>
+                <span id="out-badge-texture" class="badge">T2</span>
+                <span id="out-badge-freeze" class="badge" style="color:var(--success);">Freeze: A+</span>
+              </div>
+              <h2 id="out-title" style="margin:0;font-size:1.25rem;line-height:1.25;"></h2>
+              <p id="out-subtitle" class="muted" style="margin:0.3rem 0 0;font-size:0.83rem;"></p>
+            </div>
+            <button type="button" id="copy-card-btn" class="btn"><span aria-hidden="true">📋</span> <span id="copy-label">Copy Card</span></button>
+          </header>
+
+          <div id="out-alerts" style="display:grid;gap:0.45rem;"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi"><div class="muted" style="font-size:0.74rem;">Total Protein</div><div id="kpi-protein" class="kpi-val kpi-primary"></div><div id="kpi-p-eff" class="muted" style="font-size:0.72rem;"></div></div>
+            <div class="kpi"><div class="muted" style="font-size:0.74rem;">Total Energy</div><div id="kpi-kcal" class="kpi-val"></div><div id="kpi-fiber" class="muted" style="font-size:0.72rem;"></div></div>
+            <div class="kpi"><div class="muted" style="font-size:0.74rem;">Est. Meal Cost</div><div id="kpi-cost" class="kpi-val"></div><div id="kpi-cost-sub" class="muted" style="font-size:0.72rem;"></div></div>
+            <div class="kpi"><div class="muted" style="font-size:0.74rem;">Microwave / Fit</div><div id="kpi-time" class="kpi-val"></div><div id="kpi-fit" style="font-size:0.74rem;font-weight:700;"></div></div>
+          </div>
+
+          <section style="display:grid;gap:0.45rem;">
+            <h3 class="sec-h3">5-Layer Assembly Stack (Top → Bottom)</h3>
+            <ol id="out-layers" class="layers"></ol>
+          </section>
+
+          <div class="detail-grid">
+            <section class="subbox">
+              <h3>90-Second Assembly Protocol</h3>
+              <ol id="out-steps"></ol>
+            </section>
+            <section class="subbox">
+              <h3>Batch Kinetics &amp; Lab Note</h3>
+              <dl id="out-kinetics"></dl>
+              <p id="out-lab-note" class="muted" style="margin:0.3rem 0 0;padding-block-start:0.5rem;border-block-start:1px solid var(--border);"></p>
+            </section>
+          </div>
+
+          <section style="display:grid;gap:0.4rem;">
+            <h3 class="sec-h3">Cousin-Audit Benchmark (This Meal vs. Avocado &amp; PB Toast)</h3>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th scope="col">Meal Option</th><th scope="col" class="num">Protein</th><th scope="col" class="num">Calories</th><th scope="col" class="num">Fiber</th><th scope="col" class="num">P / 100 kcal</th></tr></thead>
+                <tbody id="out-benchmark"></tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const LEGUMES = {
+      chana_moong: { name: "70:30 Chana Dal + Yellow Moong (Concrete Blend)", short: "Chana–Moong", p: 14.0, kcal: 215, fat: 2.2, fiber: 9.2, inr: 12, usd: 0.35, soak: "3–4 hrs (discard soak water)", pc: "3 whistles (med)", ip: "8 min High + 5m NR", best: ["T2", "T1"], note: "Moong melts into mortar while chana supplies nutty nuggets—zero roll-off." },
+      red_masoor: { name: "Split Red Masoor (Zero-Soak Speed King)", short: "Red Masoor", p: 14.8, kcal: 210, fat: 0.8, fiber: 8.5, inr: 11, usd: 0.32, soak: "15 min rinse only (zero soak!)", pc: "1 whistle + 5m NR", ip: "3 min High + 5m NR (12m pot)", best: ["T1", "T2"], note: "Fastest legume in the book; lowest oligosaccharides for effortless daily digestion." },
+      yellow_moong: { name: "Split Yellow Moong Dal (Skinned Mung)", short: "Yellow Moong", p: 14.4, kcal: 208, fat: 0.8, fiber: 8.8, inr: 12, usd: 0.35, soak: "30 min (2 hrs if steaming T3)", pc: "1–2 whistles (steam 8m T3)", ip: "3–4 min (1m QR T3)", best: ["T1", "T3"], note: "Dry-roast 3 min before boiling for Sadhya nuttiness, or steam dry for bouncy Kosambari." },
+      toor_urad: { name: "75:25 Toor Dal + Skinned Urad (Silk Hydrocolloid)", short: "Toor–Urad", p: 14.2, kcal: 212, fat: 1.0, fiber: 8.8, inr: 13, usd: 0.38, soak: "1–2 hrs (discard water)", pc: "4 whistles + 5m NR", ip: "11 min High + 5m NR", best: ["T1", "T2"], note: "Urad dal's natural arabinogalactan mucilage prevents freeze–thaw weeping completely." },
+      sabut_masoor: { name: "Whole Sabut Masoor (Brown / Puy Lentils)", short: "Sabut Masoor", p: 15.0, kcal: 212, fat: 0.8, fiber: 9.5, inr: 11, usd: 0.34, soak: "1–2 hrs", pc: "2 whistles + QR", ip: "7 min High + QR", best: ["T4", "T2"], note: "Holds savory toothsome chew under high-heat bhuna searing—king of vegetarian kheema." },
+      green_moong: { name: "Whole Green Moong / Sprouted Matki", short: "Green Moong / Matki", p: 14.5, kcal: 205, fat: 0.8, fiber: 10.0, inr: 12, usd: 0.36, soak: "6–8 hrs (or sprout 24 hrs!)", pc: "1–2 whistles + QR (steam 7m)", ip: "5 min High + QR", best: ["T3", "T4"], note: "Sprouting activates alpha-galactosidase, cutting gas-producing oligosaccharides by ~60%." },
+      safed_matar: { name: "Safed Matar / Yellow Split Peas (Street Chaat)", short: "Yellow Peas", p: 14.0, kcal: 206, fat: 1.0, fiber: 10.5, inr: 10, usd: 0.25, soak: "8 hrs whole (30 min split peas)", pc: "4–5 whistles (3 split)", ip: "18m (9m split) + 10m NR", best: ["T1", "T2"], note: "Stabilize with ½ tbsp roasted besan + 1 tsp oil/serving so starch never weeps on thaw." },
+      rajma_chana: { name: "Rajma / Kala Chana (Hearty Whole Skins)", short: "Rajma / Kala Chana", p: 13.8, kcal: 215, fat: 2.0, fiber: 11.5, inr: 13, usd: 0.35, soak: "8–12 hrs mandatory (discard water!)", pc: "5–6 whistles + 12m NR", ip: "22–24 min High + 10m NR", best: ["T2", "T3", "T4"], note: "Always pressure-cook or hard-boil rajma ≥15 min to destroy raw lectins; GI ~30." }
+    };
+    const TEXTURES = {
+      T1: { code: "T1", name: "Silky Whip", nuke: "90 sec", freeze: "A+", binder: "1 tsp oil/ghee + ½ tbsp roasted dalia/besan per serving", method: "Blend smooth while hot; run 60-sec Trail Test." },
+      T2: { code: "T2", name: "Rustic Smash", nuke: "90 sec", freeze: "A+", binder: "1 tsp oil/ghee per serving", method: "Mash ~55% coarsely, keep 45% intact; run 60-sec Trail Test." },
+      T3: { code: "T3", name: "Al-Dente Bounce", nuke: "65–75 sec", freeze: "A-", binder: "Toss dry w/ ½ tsp oil; vent steam 5 min before freezing", method: "Steam or quick-release cook (ZERO baking soda) for clean snap." },
+      T4: { code: "T4", name: "Crisp Crumble", nuke: "75–85 sec", freeze: "A+", binder: "1 tsp oil + 1 tbsp crushed roasted dalia", method: "Drain bone-dry and pan-sear on high heat 3 min for Maillard edges." }
+    };
+    const REGIONS = {
+      mumbai: { name: "Mumbai — Sandwichwala & Lasun-Peanut", engine: "MUM-F1 Freezer Green Chutney (1 tbsp) + MUM-F2 Dry Lasun-Peanut Dust (1 tbsp) + Chaat Masala", crunch: "CR-1 Nylon Sev + Masala Peanuts + Crushed Papad + Lime", barrier: "Salted butter or 1 tbsp Greek yogurt / hung curd", addP: 2.5, addKcal: 80, addFat: 5.5, addFiber: 1.2, inr: 15, usd: 0.50, warning: null, lab: "Mumbai street negative pairing: herbal mint-chili + sulfurous roasted garlic-peanut + crisp sev." },
+      maharashtra: { name: "Maharashtra — Kolhapuri Green Thecha", engine: "MAH-F1 Oil-Sealed Green Chili–Garlic–Peanut Thecha (1 tbsp) + optional MAH-F2 Kala Tarri", crunch: "Crushed Roasted Shengdana + Coriander + Sharp Lime", barrier: "1½ tbsp thick Greek yogurt / hung curd (casein tames capsaicin!)", addP: 3.5, addKcal: 95, addFat: 7.0, addFiber: 1.5, inr: 14, usd: 0.45, warning: null, lab: "Bagler et al. (2015) #1 negative-pairing cuisine; yogurt casein bridges fiery capsaicin." },
+      bengaluru: { name: "Bengaluru — Darshini Pudi & Curry-Leaf Tadka", engine: "BLR-F1 Chutney Pudi (1½ tbsp) bloomed w/ 1 tsp Ghee or BLR-F2 Mustard–Urad–Curry Leaf Oil", crunch: "CR-2 Roasted Dalia + Crispy Curry Leaves + Sesame + Coconut", barrier: "Thin ghee or 1½ tbsp curd (for T3 Kosambari)", addP: 2.5, addKcal: 85, addFat: 6.5, addFiber: 1.0, inr: 14, usd: 0.48, warning: null, lab: "Subtle jaggery inside Chutney Pudi amplifies Byadgi chili fruitiness and roasted dal depth." },
+      chennai: { name: "Chennai — Mylapore Gunpowder & Gingelly Oil", engine: "MAA-F1 Idli Milagai Podi (1½ tbsp) + 1 tsp Cold-Pressed Gingelly Oil (or MAA-F2 Kara Jam)", crunch: "Crushed 40-sec Microwave-Puffed Appalam + CR-2 Curry Leaves + Lime", barrier: "½ tsp cold-pressed gingelly oil or 1 tbsp curd", addP: 3.0, addKcal: 90, addFat: 7.0, addFiber: 1.2, inr: 14, usd: 0.48, warning: null, lab: "Pulse-on-pulse Maillard stacking: roasted urad/chana gunpowder + sesamol aroma." },
+      delhi: { name: "Delhi — Old Delhi Chaat, Anardana & Pickled Ginger", engine: "DEL-F1a Chaat Dust (¾ tsp) + MUM-F3 Imli Glaze (½ tbsp) or DEL-F2 Pindi Anardana Rub", crunch: "DEL-F1b Neon Pink Pickled Ginger & Red Onion + CR-4 Birista", barrier: "1½ tbsp Greek yogurt / hung curd (or garlic-rubbed butter)", addP: 1.5, addKcal: 75, addFat: 4.5, addFiber: 1.0, inr: 15, usd: 0.50, warning: null, lab: "Dry acids (amchur, anardana, kala namak) deliver massive tang with zero watery dilution." },
+      gujarat: { name: "Gujarat — Surti Khamani / Kutch Dabeli Sweet-Tangy", engine: "GUJ-F1 Ginger–Green Chili–Lime Paste (or GUJ-F2 Dabeli Masala + Red Garlic + Imli)", crunch: "CR-1 Nylon Sev + Masala Sing + Pomegranate or Dried Cranberries", barrier: "Thin butter or twin red-garlic & imli chutney smear", addP: 3.0, addKcal: 95, addFat: 6.5, addFiber: 1.2, inr: 15, usd: 0.50, warning: null, lab: "Balanced sweet-sour-spicy trifecta; dried cranberries replicate pomegranate crunch year-round." },
+      bengal: { name: "Bengal — College St Kasundi & Bhaja Masala", engine: "KOL-F2 Kasundi–Mustard Emulsion (1 tbsp) + ½ tsp KOL-F1 Bhaja Masala + ½ tsp Raw Mustard Oil", crunch: "CR-3 Chanachur + Crisp Muri (Puffed Rice) + Fresh Lime", barrier: "Salted butter or 1 tbsp curd swirled with ½ tsp Kasundi", addP: 1.8, addKcal: 85, addFat: 6.5, addFiber: 1.0, inr: 14, usd: 0.48, warning: "Aroma Rule: NEVER microwave Kasundi or raw mustard oil—allyl isothiocyanate degrades under high heat. Stir in post-nuke!", lab: "Trigeminal nasal mustard heat clears the palate cleanly; scatter muri at T=0." },
+      hyderabad: { name: "Hyderabad / Andhra — Gongura Tang & Salan Fire", engine: "HYD-F1 Gongura-Garlic-Sesame Paste (1 tbsp) OR HYD-F2 Mirchi-Salan / HYD-F3 Allam Pachadi", crunch: "CR-2 Sesame & Crispy Curry Leaves + Peanuts + Birista", barrier: "½ tsp ghee or 1 tbsp cooling Greek yogurt", addP: 2.5, addKcal: 90, addFat: 7.0, addFiber: 1.2, inr: 16, usd: 0.52, warning: null, lab: "Gongura sorrel delivers crisp oxalic/malic sourness in oil—zero watery bread collapse." },
+      kerala: { name: "Kerala — Varutharacha Dark Coconut & Tellicherry Pepper", engine: "KER-F1 Dark-Roasted Coconut–Pepper–Fennel Paste (1½ tbsp) + ¼ tsp Raw Coconut Oil", crunch: "Shattered 40-sec Microwave Pappadam + CR-4 Fried Shallots + Cracked Pepper", barrier: "Self-sealing coconut-oil paste (or thin curd for T3 Thoran)", addP: 2.0, addKcal: 95, addFat: 7.5, addFiber: 1.5, inr: 15, usd: 0.50, warning: null, lab: "Mahogany-roasted coconut pyrazines + Tellicherry piperine create primal roasted depth." },
+      northeast: { name: "Northeast — Akhuni/Miso Fire, Kaji Nemu & Black Sesame", engine: "NE-F1 Smoked Akhuni (or Miso) Chili-Tomato Relish OR NE-F2 Roasted Black Sesame & Timur Paste", crunch: "Crushed Toasted Sesame / Perilla Seeds + Pickled Red Onion + Lime Zest", barrier: "1 tbsp crisp Greek yogurt (dramatic contrast under black sesame!)", addP: 3.2, addKcal: 90, addFat: 6.5, addFiber: 1.5, inr: 16, usd: 0.55, warning: "Umami Rule: Stir Akhuni / Miso paste into steaming lentils AFTER microwaving to protect fermented aromatics.", lab: "Glutamate stacking (fermented soybean + charred tomato) or electric Timur sanshool tingle." }
+    };
+    const CARBS = {
+      toast: { name: "2 Slices Whole-Wheat Toast / Artisanal Sourdough", p: 6.5, kcal: 165, fiber: 4.0, inr: 12, usd: 0.50, prep: "Toast 1 shade darker; vent upright 15 sec before applying Layer 1 barrier.", fit: { T1: 5, T2: 5, T3: 3.5, T4: 4.5 }, waterTip: null },
+      pav: { name: "2 Butter-Toasted Ladi Pav / Brioche Slider Buns", p: 5.5, kcal: 185, fiber: 2.0, inr: 10, usd: 0.65, prep: "Split and pan-toast cut-side down in ½ tsp butter/ghee for 45 sec.", fit: { T1: 4.5, T2: 5, T3: 4, T4: 5 }, waterTip: null },
+      paratha: { name: "1 Frozen Malabar / Whole-Wheat Paratha or Tortilla", p: 5.0, kcal: 190, fiber: 3.0, inr: 15, usd: 0.55, prep: "Microwave wrapped in damp paper towel 30 sec (or dry-tawa sear 45 sec). Mound center, fold bottom up, roll tight.", fit: { T1: 4, T2: 5, T3: 4.5, T4: 5 }, waterTip: null },
+      dosa: { name: "1 Large 3-Min Crisp Dosa (Packaged / Homemade Batter)", p: 5.5, kcal: 170, fiber: 2.5, inr: 14, usd: 0.55, prep: "Microwave lentil slab FIRST. Pour thin dosa on hot tawa; once golden-crisp, smear hot dal directly across interior Mysore-style and fold!", fit: { T1: 5, T2: 5, T3: 3, T4: 5 }, waterTip: null },
+      poha: { name: "1 Bowl Instant Poha / Upma (50 g dry)", p: 4.0, kcal: 175, fiber: 2.0, inr: 10, usd: 0.40, prep: "Hydrate/steam plain salted poha or upma (4 min); heap hot lentil module & crunch directly on top and hit with lime.", fit: { T1: 4.5, T2: 4.5, T3: 5, T4: 5 }, waterTip: "Optional: Add 1 tbsp hot water to T1/T2 slabs so it coats every poha flake." },
+      rice: { name: "1 Bowl Warm Steamed Rice / Millet (150 g cooked)", p: 4.0, kcal: 195, fiber: 1.5, inr: 10, usd: 0.35, prep: "Place frozen slab in bowl, pour 2–3 tbsp (35 ml) hot water around it, cover loosely, microwave 95–105 sec → instant thick gravy bowl!", fit: { T1: 5, T2: 5, T3: 4, T4: 4.5 }, waterTip: "Rice Bowl Viscosity Hack: Add 2–3 tbsp (35–45 ml) hot water BEFORE microwaving." }
+    };
+    const BOOSTERS = {
+      none: { name: "Standard Barrier", p: 0, kcal: 0, fat: 0, fiber: 0, inr: 0, usd: 0, desc: null },
+      yogurt: { name: "Greek Yogurt / Hung Curd (60 g)", p: 6.0, kcal: 45, fat: 1.2, fiber: 0, inr: 12, usd: 0.45, desc: "Spread 2–3 tbsp plain 2% Greek yogurt / hung curd as a high-protein Layer 1 barrier." },
+      sattu: { name: "Roasted Sattu / Dalia (20 g)", p: 4.5, kcal: 75, fat: 1.2, fiber: 3.0, inr: 5, usd: 0.20, desc: "Stir 2 tbsp roasted sattu/dalia powder into hot reheated lentils—boosts protein & absorbs excess moisture." },
+      paneer: { name: "Grated Paneer / Tofu (50 g)", p: 8.5, kcal: 95, fat: 6.0, fiber: 0.5, inr: 22, usd: 0.65, desc: "Fold 50 g crumbled tofu or grated paneer directly into hot reheated lentils for a 30g+ protein meal." }
+    };
+    const BLUEPRINTS = [
+      { code: "MUM-01", title: "The Dadar Fast Smash", region: "mumbai", legume: "chana_moong", texture: "T2", heroCarb: "toast", note: "70:30 Chana–Moong concrete smash + Green Chutney + Dry Lasun-Peanut Dust." },
+      { code: "MUM-02", title: "The Juhu Beach Ragda Whip", region: "mumbai", legume: "safed_matar", texture: "T1", heroCarb: "poha", note: "Silky besan-stabilized safed matar + Imli-Date & Green Chutney swirl + Sev." },
+      { code: "MUM-03", title: "The Grant Road 'Kheema' Crumble", region: "mumbai", legume: "sabut_masoor", texture: "T4", heroCarb: "pav", note: "Tomato-paste bhuna sabut masoor + crushed dalia + pav bhaji masala on buttered pav." },
+      { code: "MAH-01", title: "The Kolhapur Thecha Smash", region: "maharashtra", legume: "chana_moong", texture: "T2", heroCarb: "toast", note: "Rustic chana–moong over cooling Greek yogurt + chunky green chili-garlic-peanut thecha." },
+      { code: "MAH-02", title: "The Pune Misal-Matki Bounce", region: "maharashtra", legume: "green_moong", texture: "T3", heroCarb: "pav", note: "Steamed sprouted matki over thick curd + dark Kala/Goda Tarri concentrate + farsan." },
+      { code: "MAH-03", title: "The Sinhagad Zunka Whip", region: "maharashtra", legume: "toor_urad", texture: "T1", heroCarb: "dosa", note: "65:35 Toor + pre-roasted besan zunka velvet with mustard-garlic tadka." },
+      { code: "BLR-01", title: "The CTR Kosambari Bounce", region: "bengaluru", legume: "yellow_moong", texture: "T3", heroCarb: "poha", note: "Steamed al-dente yellow moong + mustard-urad-curry leaf oil + grated carrot & coconut." },
+      { code: "BLR-02", title: "The Malleswaram Pudi-Ghee Whip", region: "bengaluru", legume: "yellow_moong", texture: "T1", heroCarb: "dosa", note: "Golden toor–moong velvet dusted with Darshini Chutney Pudi + warm ghee bloom." },
+      { code: "BLR-03", title: "The Indiranagar Bisi-Bele Smash", region: "bengaluru", legume: "chana_moong", texture: "T2", heroCarb: "rice", note: "Toor–chana–peanut smash infused with Bisi Bele tamarind-spice jam + khara boondi." },
+      { code: "MAA-01", title: "The Mylapore Gunpowder Melt", region: "chennai", legume: "toor_urad", texture: "T1", heroCarb: "dosa", note: "Urad-stabilized silky toor whip + Idli Milagai Podi bloomed in cold-pressed gingelly oil." },
+      { code: "MAA-02", title: "The Marina Beach Sundal Bounce", region: "chennai", legume: "rajma_chana", texture: "T3", heroCarb: "paratha", note: "Tempered al-dente kala chana + grated coconut + amchur/raw mango tang." },
+      { code: "MAA-03", title: "The Adyar Kara-Kuzhambu Smash", region: "chennai", legume: "safed_matar", texture: "T2", heroCarb: "rice", note: "Buttery lobia smash drenched in shallot-garlic-tamarind Kara jam + microwave appalam." },
+      { code: "DEL-01", title: "The North Campus Rajma-Chaat Smash", region: "delhi", legume: "rajma_chana", texture: "T2", heroCarb: "toast", note: "Creamy-skin rajma + Old Delhi Chaat Dust + Imli + neon pink pickled ginger & onion." },
+      { code: "DEL-02", title: "The Chandni Chowk Pindi-Chole Crumble", region: "delhi", legume: "rajma_chana", texture: "T4", heroCarb: "paratha", note: "Tea-darkened kabuli chana seared dry with Anardana-Ajwain-Black Cardamom rub." },
+      { code: "DEL-03", title: "The CP Dal-Makhani Espresso Whip", region: "delhi", legume: "toor_urad", texture: "T1", heroCarb: "toast", note: "Smoky sabut urad + rajma whip finished with Greek yogurt + ½ tsp butter." },
+      { code: "GUJ-01", title: "The Surat Sev-Khamani Crumble", region: "gujarat", legume: "chana_moong", texture: "T4", heroCarb: "poha", note: "Fluffed coarse chana dal + mustard-sesame vaghar + ginger-chili-lime + sev & cranberries." },
+      { code: "GUJ-02", title: "The Kutch Dabeli-Dal Smash", region: "gujarat", legume: "chana_moong", texture: "T2", heroCarb: "pav", note: "65:35 Chana–Masoor replacing potato 1:1 + Dabeli masala + fiery garlic + masala sing." },
+      { code: "GUJ-03", title: "The Law Garden Handvo-Vaghar Whip", region: "gujarat", legume: "toor_urad", texture: "T1", heroCarb: "dosa", note: "Tri-dal whip swirled w/ sour Greek yogurt for 5-sec fermentation tang + sesame crackle." },
+      { code: "KOL-01", title: "The College St Kasundi-Ghugni Smash", region: "bengal", legume: "safed_matar", texture: "T2", heroCarb: "toast", note: "Yellow-pea ghugni smash + Bhaja Masala + sharp raw Kasundi mustard swirl + chanachur." },
+      { code: "KOL-02", title: "The Ballygunge Posto-Masoor Whip", region: "bengal", legume: "red_masoor", texture: "T1", heroCarb: "toast", note: "15-min zero-soak red masoor emulsified with posto (or cashew-sesame) + kalo jeere + raw mustard oil." },
+      { code: "KOL-03", title: "The Park St Jhalmuri-Chola Bounce", region: "bengal", legume: "green_moong", texture: "T3", heroCarb: "poha", note: "Kala chana + sprouted moong over Kasundi-yogurt glue + crisp muri & chanachur." },
+      { code: "HYD-01", title: "The Jubilee Hills Gongura-Chana Smash", region: "hyderabad", legume: "chana_moong", texture: "T2", heroCarb: "dosa", note: "Nutty chana–toor smash streaked with tart oil-sealed Gongura sorrel paste + sesame." },
+      { code: "HYD-02", title: "The Charminar Mirchi-Salan Whip", region: "hyderabad", legume: "red_masoor", texture: "T1", heroCarb: "paratha", note: "Toor–masoor velvet infused with roasted peanut-sesame-coconut-tamarind Salan jam." },
+      { code: "HYD-03", title: "The Vijayawada Pesarattu Crumble", region: "hyderabad", legume: "green_moong", texture: "T4", heroCarb: "poha", note: "Pan-seared ginger-cumin whole green moong + sweet-fiery Allam Pachadi ginger glaze." },
+      { code: "KER-01", title: "The Fort Kochi Kadala-Roast Smash", region: "kerala", legume: "rajma_chana", texture: "T2", heroCarb: "paratha", note: "Black chickpeas smashed 40% in mahogany Varutharacha roasted coconut & Tellicherry pepper." },
+      { code: "KER-02", title: "The Kozhikode Parippu-Theeyal Whip", region: "kerala", legume: "yellow_moong", texture: "T1", heroCarb: "dosa", note: "Dry-roasted Sadhya moong velvet + tangy coconut-tamarind Theeyal glaze + shattered pappadam." },
+      { code: "KER-03", title: "The Alleppey Vanpayar-Thoran Bounce", region: "kerala", legume: "green_moong", texture: "T3", heroCarb: "poha", note: "Al-dente red cowpeas / lobia tossed in dry cumin-garlic-green chili-coconut thoran." },
+      { code: "NE-01", title: "The Guwahati Matimah-Kaji Whip", region: "northeast", legume: "toor_urad", texture: "T1", heroCarb: "toast", note: "Alkaline khar-style silky black urad + raw ginger, cracked pepper, Kaji Nemu zest & mustard oil." },
+      { code: "NE-02", title: "The Kohima Akhuni-Mircha Smash", region: "northeast", legume: "rajma_chana", texture: "T2", heroCarb: "paratha", note: "Mountain rajma–chana smash supercharged w/ fermented Akhuni (or miso) & charred chili relish." },
+      { code: "NE-03", title: "The Shillong Black-Sesame Timur Crumble", region: "northeast", legume: "sabut_masoor", texture: "T4", heroCarb: "toast", note: "Jet-black roasted sesame + citrus-tingling Timur pepper over crisp masoor–chana & white curd." },
+      { code: "PB-01", title: "Bengaluru Filter-Kaapi & Jaggery Cloud", region: "pb", isPB: true, pbType: "Sweet · 2 min · Zero Stove", p: 10.0, kcal: 180, fat: 9.0, fiber: 2.0, inr: 22, usd: 0.75, heroCarb: "toast", mix: "1 tbsp (16g) unsweetened PB + 3 tbsp (50g) Greek yogurt + ½ tsp chicory instant coffee (in 1 tsp hot water) + 1½ tsp jaggery + sea salt.", finish: "Dust cocoa/cinnamon + 1 tsp toasted coconut flakes.", note: "Volumetric yogurt stretching doubles spread volume & cuts calorie density ~45%!" },
+      { code: "PB-02", title: "Pune Thecha-Peanut Satay Toast", region: "pb", isPB: true, pbType: "Savory · 2 min · Zero Stove", p: 11.0, kcal: 205, fat: 11.0, fiber: 2.5, inr: 20, usd: 0.65, heroCarb: "toast", mix: "1 tbsp PB + 1½ tbsp warm water + 1 tsp lime + ½ tsp soy sauce + 2 tsp MAH-F1 Green Thecha whisked glossy.", finish: "Cucumber ribbons or pickled onion + 1 tbsp crushed roasted peanuts.", note: "Warm water emulsifies PB into light satay sauce—massive volume for ~205 kcal." },
+      { code: "PB-03", title: "Mumbai Chikki-Banana Cardamom", region: "pb", isPB: true, pbType: "Sweet · 2 min · Zero Stove", p: 9.5, kcal: 235, fat: 10.0, fiber: 3.5, inr: 20, usd: 0.65, heroCarb: "toast", mix: "1 tbsp PB + 2 tbsp Greek yogurt + ¼ tsp crushed green cardamom + pinch salt.", finish: "½ sliced banana + 1 tsp toasted white sesame + 1 tsp crushed jaggery/chikki.", note: "Lonavala chikki nostalgia with real potassium, yogurt protein, and zero crash." },
+      { code: "PB-04", title: "Old Delhi Chaat-Tamarind Glaze", region: "pb", isPB: true, pbType: "Savory · 2 min · Zero Stove", p: 10.0, kcal: 195, fat: 10.0, fiber: 2.5, inr: 18, usd: 0.60, heroCarb: "toast", mix: "1 tbsp PB + 1 tbsp MUM-F3 Imli-Date Glaze + 1 tbsp warm water + ½ tsp DEL-F1a Chaat Dust.", finish: "DEL-F1b Pink Pickled Ginger & Onion + 1½ tbsp CR-1 nylon sev + lime.", note: "Elite 5 PM study snack on crispy khakhra or dark sourdough." },
+      { code: "PB-05", title: "Banarasi Gulkand-Elaichi Velvet", region: "pb", isPB: true, pbType: "Sweet · 2 min · Zero Stove", p: 10.5, kcal: 200, fat: 10.0, fiber: 2.0, inr: 25, usd: 0.85, heroCarb: "pav", mix: "1 tbsp PB + 3 tbsp thick Greek yogurt + 1½ tsp Gulkand (or honey + 2 drops rosewater) + ¼ tsp cardamom.", finish: "1 tsp chopped pistachios + pinch toasted fennel seeds (saunf).", note: "Floral, cooling midnight dessert on butter-toasted pav." },
+      { code: "PB-06", title: "Bihari Sattu-PB Power Paste", region: "pb", isPB: true, pbType: "Savory or Sweet · 90 sec · 14g Protein", p: 14.0, kcal: 235, fat: 10.0, fiber: 6.5, inr: 18, usd: 0.60, heroCarb: "paratha", mix: "1 tbsp PB + 3 tbsp (30g) roasted Sattu + 3½ tbsp warm water + lime, mustard oil, ajwain & kala namak (OR cocoa + jaggery!).", finish: "Roll inside warm phulka/paratha, or spread thick on dark toast.", note: "Roasted gram flour (sattu) is India's original shelf-stable protein powder!" }
+    ];
+
+    let state = { mode: "freestyle", currency: "INR", legume: "chana_moong", texture: "T2", region: "mumbai", carb: "toast", booster: "none", selectedBP: "MUM-01", bpFilter: "ALL" };
+    const legumeSelect = document.getElementById("legume-select"), regionSelect = document.getElementById("region-select"), carbSelect = document.getElementById("carb-select");
+    const bpRegionFilter = document.getElementById("bp-region-filter"), bpCarbOverride = document.getElementById("bp-carb-override"), bpList = document.getElementById("bp-list");
+    const freestylePanel = document.getElementById("freestyle-panel"), blueprintsPanel = document.getElementById("blueprints-panel"), liveStatus = document.getElementById("live-status");
+
+    function populate() {
+      Object.entries(LEGUMES).forEach(([k, v]) => legumeSelect.add(new Option(v.name, k)));
+      Object.entries(REGIONS).forEach(([k, v]) => { regionSelect.add(new Option(v.name, k)); bpRegionFilter.add(new Option(v.name.split(" — ")[0], k)); });
+      bpRegionFilter.add(new Option("Part VI: Peanut Butter Redemption (6)", "pb"));
+      Object.entries(CARBS).forEach(([k, v]) => { carbSelect.add(new Option(v.name, k)); bpCarbOverride.add(new Option(v.name, k)); });
+      legumeSelect.value = state.legume; regionSelect.value = state.region; carbSelect.value = state.carb; bpCarbOverride.value = state.carb;
+    }
+    const fmtCost = (inr, usd) => state.currency === "INR" ? `₹${Math.round(inr)}` : `$${usd.toFixed(2)}`;
+
+    function renderBPList() {
+      const items = BLUEPRINTS.filter(b => state.bpFilter === "ALL" || b.region === state.bpFilter);
+      document.getElementById("bp-count").textContent = `${items.length} builds`;
+      bpList.innerHTML = "";
+      items.forEach(bp => {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "bp-item";
+        btn.setAttribute("aria-pressed", bp.code === state.selectedBP ? "true" : "false");
+        btn.innerHTML = `<span><strong style="font-family:ui-monospace,monospace;color:var(--primary);margin-inline-end:6px;">${bp.code}</strong>${bp.title}</span><span class="muted" style="font-family:ui-monospace,monospace;">${bp.isPB ? "PB" : bp.texture}</span>`;
+        btn.addEventListener("click", () => {
+          state.selectedBP = bp.code; state.carb = bp.heroCarb; bpCarbOverride.value = bp.heroCarb;
+          renderBPList(); renderOutput(); liveStatus.textContent = `Loaded ${bp.code}: ${bp.title}`;
+        });
+        bpList.appendChild(btn);
+      });
+    }
+
+    function addAlert(el, kind, txt) {
+      const d = document.createElement("div");
+      d.className = kind === "warn" ? "alert alert-warn" : "alert";
+      d.innerHTML = `<strong>${kind === "warn" ? "⚠ Physics Alert: " : "💡 Pro Tip: "}</strong>${txt}`;
+      el.appendChild(d);
+    }
+
+    function renderBench(label, p, kcal, fiber) {
+      const rows = [
+        { name: label, p, kcal, fiber, hi: true },
+        { name: "Avocado Toast (½ avo + 2 wheat slices)", p: 8.0, kcal: 285, fiber: 9.0 },
+        { name: "Standard PB Toast (2 tbsp PB + 2 slices)", p: 14.0, kcal: 355, fiber: 6.0 },
+        { name: "High-Protein PB Toast (4.3 tbsp PB + 2 slices)", p: 22.5, kcal: 570, fiber: 8.3 }
+      ];
+      document.getElementById("out-benchmark").innerHTML = rows.map(r => `<tr class="${r.hi ? "row-hi" : "muted"}"><td>${r.name}</td><td class="num">${r.p.toFixed(1)} g</td><td class="num">${r.kcal}</td><td class="num">${r.fiber.toFixed(1)} g</td><td class="num">${((r.p/r.kcal)*100).toFixed(1)} g</td></tr>`).join("");
+    }
+
+    function renderOutput() {
+      const carb = CARBS[state.carb], alertsEl = document.getElementById("out-alerts");
+      alertsEl.innerHTML = "";
+      if (state.mode === "blueprints") {
+        const bp = BLUEPRINTS.find(b => b.code === state.selectedBP) || BLUEPRINTS[0];
+        if (bp.isPB) {
+          const totP = +(bp.p + carb.p).toFixed(1), totK = Math.round(bp.kcal + carb.kcal), totF = +(bp.fiber + carb.fiber).toFixed(1);
+          document.getElementById("out-badge-code").textContent = bp.code;
+          document.getElementById("out-badge-texture").textContent = bp.pbType;
+          document.getElementById("out-badge-freeze").textContent = "Zero Stove · 2 Min";
+          document.getElementById("out-title").textContent = `${bp.title} (${carb.name.split(" (")[0]})`;
+          document.getElementById("out-subtitle").textContent = bp.note;
+          addAlert(alertsEl, "tip", "Volumetric Stretching Active: Whipping 1 tbsp PB with yogurt, warm water, or sattu doubles spread volume and cuts calorie density ~45%.");
+          document.getElementById("kpi-protein").textContent = `${totP} g`;
+          document.getElementById("kpi-p-eff").textContent = `${((totP/totK)*100).toFixed(1)} g P / 100 kcal`;
+          document.getElementById("kpi-kcal").textContent = `${totK} kcal`;
+          document.getElementById("kpi-fiber").textContent = `${totF} g fiber`;
+          document.getElementById("kpi-cost").textContent = fmtCost(bp.inr + carb.inr, bp.usd + carb.usd);
+          document.getElementById("kpi-cost-sub").textContent = `Module ${fmtCost(bp.inr, bp.usd)} + Carb`;
+          document.getElementById("kpi-time").textContent = "90–120 sec";
+          document.getElementById("kpi-fit").textContent = "Cousin Approved ✓";
+          document.getElementById("kpi-fit").style.color = "var(--success)";
+          document.getElementById("out-layers").innerHTML = [["L4 · Finish", bp.finish], ["L2–3 · Stretched PB", bp.mix], ["L0 · BYOC Carb", `${carb.name} — ${carb.prep}`]].map(([k, v]) => `<li><span class="layer-tag">${k}</span><span>${v}</span></li>`).join("");
+          document.getElementById("out-steps").innerHTML = [`Prep carb: ${carb.prep}`, `Whisk: ${bp.mix}`, `Spread thick and top with ${bp.finish}`, `Wash one spoon.`].map(s => `<li>${s}</li>`).join("");
+          document.getElementById("out-kinetics").innerHTML = `<div><dt>Equipment: </dt><dd>1 mug + 1 spoon (zero stove)</dd></div><div><dt>PB Base: </dt><dd>100% unsweetened natural roasted PB</dd></div>`;
+          document.getElementById("out-lab-note").textContent = bp.note;
+          renderBench(bp.title, totP, totK, totF);
+          return;
+        }
+        renderLegume({ code: bp.code, title: `${bp.title} on ${carb.name.split(" (")[0]}`, subtitle: bp.note, legumeKey: bp.legume, textureKey: bp.texture, regionKey: bp.region, carbKey: state.carb, boosterKey: bp.texture === "T3" ? "yogurt" : "none" }, alertsEl);
+        return;
+      }
+      const leg = LEGUMES[state.legume], reg = REGIONS[state.region], tex = TEXTURES[state.texture];
+      const match = BLUEPRINTS.find(b => !b.isPB && b.legume === state.legume && b.texture === state.texture && b.region === state.region);
+      renderLegume({ code: match ? `${match.code} MATCH` : "CUSTOM LEGO", title: match ? `${match.title} (${carb.name.split(" (")[0]})` : `${reg.name.split(" — ")[0]} ${leg.short} ${tex.name}`, subtitle: match ? match.note : `Custom modular assembly combining ${leg.short} (${tex.code}) with ${reg.name.split(" — ")[0]} flavor aromatics.`, legumeKey: state.legume, textureKey: state.texture, regionKey: state.region, carbKey: state.carb, boosterKey: state.booster }, alertsEl);
+    }
+
+    function renderLegume(cfg, alertsEl) {
+      const leg = LEGUMES[cfg.legumeKey], tex = TEXTURES[cfg.textureKey], reg = REGIONS[cfg.regionKey], carb = CARBS[cfg.carbKey], boost = BOOSTERS[cfg.boosterKey];
+      const modP = +(leg.p + reg.addP + boost.p).toFixed(1), modK = Math.round(leg.kcal + reg.addKcal + boost.kcal);
+      const totP = +(modP + carb.p).toFixed(1), totK = Math.round(modK + carb.kcal), totF = +(leg.fiber + reg.addFiber + boost.fiber + carb.fiber).toFixed(1);
+      const fit = carb.fit[cfg.textureKey];
+      document.getElementById("out-badge-code").textContent = cfg.code;
+      document.getElementById("out-badge-texture").textContent = `${tex.code} · ${tex.name}`;
+      document.getElementById("out-badge-freeze").textContent = `Freeze Grade: ${tex.freeze}`;
+      document.getElementById("out-title").textContent = cfg.title;
+      document.getElementById("out-subtitle").textContent = cfg.subtitle;
+      if (!leg.best.includes(cfg.textureKey)) addAlert(alertsEl, "warn", `${leg.short} performs best as ${leg.best.join(" or ")}.`);
+      if (cfg.textureKey === "T3" && (cfg.carbKey === "toast" || cfg.carbKey === "dosa")) addAlert(alertsEl, "warn", `Anti-Roll Alert: Spread 2 tbsp Greek yogurt / hung curd as Layer 1 mechanical glue so T3 beans stay put.`);
+      if (reg.warning) addAlert(alertsEl, "warn", reg.warning);
+      if (carb.waterTip) addAlert(alertsEl, "tip", carb.waterTip);
+      document.getElementById("kpi-protein").textContent = `${totP} g`;
+      document.getElementById("kpi-p-eff").textContent = `${((totP/totK)*100).toFixed(1)} g P / 100 kcal`;
+      document.getElementById("kpi-kcal").textContent = `${totK} kcal`;
+      document.getElementById("kpi-fiber").textContent = `${totF} g fiber`;
+      document.getElementById("kpi-cost").textContent = fmtCost(leg.inr + reg.inr + boost.inr + carb.inr, leg.usd + reg.usd + boost.usd + carb.usd);
+      document.getElementById("kpi-cost-sub").textContent = `Module ${fmtCost(leg.inr + reg.inr + boost.inr, leg.usd + reg.usd + boost.usd)} + Carb`;
+      document.getElementById("kpi-time").textContent = cfg.carbKey === "rice" ? "95–105 sec" : tex.nuke;
+      const fitEl = document.getElementById("kpi-fit");
+      fitEl.textContent = fit >= 5 ? "★ 5/5 God-Tier Fit" : fit >= 4.5 ? "★ 4.5/5 Great Fit" : `${fit}/5 (Check Tip)`;
+      fitEl.style.color = fit >= 4.5 ? "var(--success)" : "var(--warning)";
+      const barrier = boost.desc ? `${reg.barrier} · BOOST: ${boost.desc}` : reg.barrier;
+      document.getElementById("out-layers").innerHTML = [["L4 · Crunch & Acid", reg.crunch], ["L3 · Flavor Engine", reg.engine], ["L2 · Legume Matrix", `155 g frozen ${leg.short} (${tex.code} ${tex.name})`], ["L1 · Barrier / Bridge", barrier], ["L0 · BYOC Carb", carb.name]].map(([k, v]) => `<li><span class="layer-tag">${k}</span><span>${v}</span></li>`).join("");
+      document.getElementById("out-steps").innerHTML = [
+        `Carb Prep (L0 + L1): ${carb.prep} Apply ${reg.barrier}.`,
+        `Microwave Base (L2): Unwrap 1 flat 1.5 cm frozen slab of ${leg.short}${cfg.carbKey === "rice" ? " + 3 tbsp hot water" : ""}. Microwave ${cfg.carbKey === "rice" ? "95–105 sec" : tex.nuke}.`,
+        `Post-Nuke Stir-In (L3): Stir ${reg.engine} into steaming dal.${boost.desc ? ` Fold in ${boost.name}.` : ""}`,
+        `Crunch & Acid Finish (L4): Pile onto carb and crown with ${reg.crunch}.`
+      ].map(s => `<li>${s}</li>`).join("");
+      document.getElementById("out-kinetics").innerHTML = `<div><dt>Soak: </dt><dd>${leg.soak}</dd></div><div><dt>Cook: </dt><dd>${leg.pc} · ${leg.ip}</dd></div><div><dt>Binder: </dt><dd>${tex.binder}</dd></div><div><dt>Freeze: </dt><dd>${tex.method} Press 1.5 cm flat.</dd></div>`;
+      document.getElementById("out-lab-note").textContent = `${leg.note} ${reg.lab}`;
+      renderBench(`This Build (${cfg.code})`, totP, totK, totF);
+    }
+
+    document.querySelectorAll('input[name="builder-mode"]').forEach(el => el.addEventListener("change", e => {
+      state.mode = e.target.value; freestylePanel.hidden = state.mode !== "freestyle"; blueprintsPanel.hidden = state.mode !== "blueprints";
+      if (state.mode === "blueprints") renderBPList(); renderOutput();
+    }));
+    document.querySelectorAll('input[name="currency"]').forEach(el => el.addEventListener("change", e => { state.currency = e.target.value; renderOutput(); }));
+    legumeSelect.addEventListener("change", e => { state.legume = e.target.value; renderOutput(); });
+    regionSelect.addEventListener("change", e => { state.region = e.target.value; renderOutput(); });
+    carbSelect.addEventListener("change", e => { state.carb = e.target.value; bpCarbOverride.value = e.target.value; renderOutput(); });
+    bpCarbOverride.addEventListener("change", e => { state.carb = e.target.value; carbSelect.value = e.target.value; renderOutput(); });
+    bpRegionFilter.addEventListener("change", e => { state.bpFilter = e.target.value; renderBPList(); });
+    document.querySelectorAll('input[name="texture"]').forEach(el => el.addEventListener("change", e => { state.texture = e.target.value; renderOutput(); }));
+    document.querySelectorAll('input[name="booster"]').forEach(el => el.addEventListener("change", e => { state.booster = e.target.value; renderOutput(); }));
+    document.getElementById("randomize-btn").addEventListener("click", () => {
+      if (state.mode === "blueprints") {
+        const p = BLUEPRINTS[Math.floor(Math.random() * BLUEPRINTS.length)];
+        state.selectedBP = p.code; state.carb = p.heroCarb; state.bpFilter = "ALL"; bpRegionFilter.value = "ALL"; bpCarbOverride.value = p.heroCarb;
+        renderBPList(); renderOutput();
+      } else {
+        const lK = Object.keys(LEGUMES), rK = Object.keys(REGIONS), cK = Object.keys(CARBS);
+        state.legume = lK[Math.floor(Math.random() * lK.length)];
+        const bt = LEGUMES[state.legume].best; state.texture = bt[Math.floor(Math.random() * bt.length)];
+        state.region = rK[Math.floor(Math.random() * rK.length)]; state.carb = cK[Math.floor(Math.random() * cK.length)];
+        legumeSelect.value = state.legume; regionSelect.value = state.region; carbSelect.value = state.carb; bpCarbOverride.value = state.carb;
+        document.querySelector(`input[name="texture"][value="${state.texture}"]`).checked = true; renderOutput();
+      }
+      liveStatus.textContent = `Generated meal: ${document.getElementById("out-title").textContent}`;
+    });
+    document.getElementById("copy-card-btn").addEventListener("click", async () => {
+      const md = `## ${document.getElementById("out-title").textContent}\n**Macros:** ${document.getElementById("kpi-protein").textContent} protein · ${document.getElementById("kpi-kcal").textContent} · ${document.getElementById("kpi-cost").textContent}\n\n` + Array.from(document.querySelectorAll("#out-steps li")).map((li, i) => `${i+1}. ${li.textContent}`).join("\n");
+      try { await navigator.clipboard.writeText(md); document.getElementById("copy-label").textContent = "Copied!"; setTimeout(() => document.getElementById("copy-label").textContent = "Copy Card", 1800); } catch {}
+    });
+
+    populate(); renderBPList(); renderOutput();
+  </script>
+  <script>
+const themeBtn = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('dal-matrix-theme');
+if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+if (themeBtn) {
+  const syncLabel = () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    themeBtn.textContent = cur === 'dark' ? '☀ Light' : '☾ Dark';
+    themeBtn.setAttribute('aria-pressed', cur === 'dark' ? 'true' : 'false');
+  };
+  syncLabel();
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('dal-matrix-theme', next);
+    syncLabel();
+  });
+}
+</script>
+</body>
+</html>

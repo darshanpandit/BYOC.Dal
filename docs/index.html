@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dal Matrix — Modular Indian Legume Cookbook &amp; Lego Meal Generator</title>
+  <meta name="description" content="A Modular Lab Manual for Indian Legume Engineering, Regional Flavor Pairing, and Freezer-to-Microwave Meals" />
+  <style>
+    
+:root {
+  color-scheme: light dark;
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-alt: #f5efe7;
+  --border: #e5ded3;
+  --fg: #1d1915;
+  --muted: #665d53;
+  --primary: #c2410c;
+  --primary-hover: #9a3412;
+  --primary-fg: #ffffff;
+  --accent: #d97706;
+  --success: #15803d;
+  --radius: 12px;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #13110f;
+    --surface: #1d1916;
+    --surface-alt: #26201c;
+    --border: #352d27;
+    --fg: #f5efe7;
+    --muted: #a99d90;
+    --primary: #ea580c;
+    --primary-hover: #f97316;
+    --accent: #fbbf24;
+    --success: #4ade80;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #13110f;
+  --surface: #1d1916;
+  --surface-alt: #26201c;
+  --border: #352d27;
+  --fg: #f5efe7;
+  --muted: #a99d90;
+  --primary: #ea580c;
+  --primary-hover: #f97316;
+  --accent: #fbbf24;
+  --success: #4ade80;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:where(a, button, input, select):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+  width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+  border: 0 !important; white-space: nowrap !important;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--border);
+}
+.topbar-inner {
+  max-inline-size: 1200px; margin-inline: auto; padding: 0.7rem 1.25rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 900; font-size: 1rem; color: var(--fg); letter-spacing: -0.02em; }
+.brand:hover { text-decoration: none; }
+.brand-dot { inline-size: 10px; block-size: 10px; border-radius: 3px; background: var(--primary); display: inline-block; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.nav-links a, .theme-btn {
+  font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--fg);
+  padding: 0.45rem 0.75rem; min-block-size: 38px; border-radius: 8px;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  border: 1px solid transparent; background: transparent; cursor: pointer;
+}
+.nav-links a:hover, .theme-btn:hover { background: var(--surface-alt); text-decoration: none; }
+.nav-links a[aria-current="page"] { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
+.theme-btn { border-color: var(--border); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  padding: 0.65rem 1.1rem; min-block-size: 44px; border-radius: 10px;
+  font-size: 0.88rem; font-weight: 700; border: 1px solid var(--border);
+  background: var(--surface); color: var(--fg); cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--surface-alt); text-decoration: none; }
+.btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); }
+.container { max-inline-size: 1200px; margin-inline: auto; padding: 1.5rem 1.25rem; }
+.site-footer {
+  border-block-start: 1px solid var(--border); margin-block-start: 3rem;
+  padding: 1.5rem 1.25rem; text-align: center; font-size: 0.82rem; color: var(--muted);
+}
+
+    .hero {
+      display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center;
+      padding-block: 1.5rem 2.25rem;
+    }
+    @media (min-width: 860px) { .hero { grid-template-columns: 1.35fr 0.85fr; gap: 2.75rem; } }
+    .eyebrow { font-family: ui-monospace, monospace; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin: 0 0 0.5rem; }
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.25rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 0.75rem; }
+    .hero-sub { font-size: 1.05rem; color: var(--muted); margin: 0 0 1.25rem; max-inline-size: 58ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-end: 1.4rem; }
+    .stats-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+    @media (min-width: 560px) { .stats-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; }
+    .stat strong { display: block; font-family: ui-monospace, monospace; font-size: 1.25rem; color: var(--primary); }
+    .stat span { font-size: 0.76rem; color: var(--muted); }
+    .cover-frame {
+      max-inline-size: 360px; margin-inline: auto; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 22px 48px -12px rgba(0,0,0,0.35); border: 1px solid var(--border);
+      aspect-ratio: 650 / 925;
+    }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-block: 1.5rem 2.5rem; }
+    .pillar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem; }
+    .pillar h3 { margin: 0 0 0.35rem; font-size: 0.98rem; color: var(--primary); }
+    .pillar p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    .toc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem; }
+    .toc-card h3 { margin: 0 0 0.7rem; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); border-block-end: 1px solid var(--border); padding-block-end: 0.45rem; }
+    .toc-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+    .toc-card li a { display: flex; gap: 0.55rem; padding: 0.4rem 0.45rem; border-radius: 7px; color: var(--fg); font-size: 0.86rem; font-weight: 500; }
+    .toc-card li a:hover { background: var(--surface-alt); text-decoration: none; }
+    .toc-card .num { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--primary); font-weight: 700; min-inline-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="visually-hidden">Skip to content</a>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-dot" aria-hidden="true"></span>THE DAL MATRIX</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="book.html">Read the Book</a>
+      <a href="generator.html">Lego Generator</a>
+      <a href="downloads/The_Dal_Matrix.pdf" download>PDF</a>
+      <a href="downloads/The_Dal_Matrix.epub" download>EPUB</a>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle color theme">☾ Dark</button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Culinary Systems Monograph · Open Edition</p>
+        <h1>Bring Your Own Carb. We Engineered the Other Half.</h1>
+        <p class="hero-sub">A witty, food-science-backed lab manual for vegetarian students and busy cooks: 8 Indian legumes engineered into 4 textures, paired with 10 regional flavor engines, designed to go from freezer to hot toast, dosa, paratha, or poha in 90 seconds.</p>
+        <div class="cta-row">
+          <a href="generator.html" class="btn btn-primary">Launch Lego Meal Generator</a>
+          <a href="book.html" class="btn">Read Full Book Online</a>
+          <a href="downloads/The_Dal_Matrix.pdf" download class="btn">Download PDF</a>
+          <a href="downloads/The_Dal_Matrix.epub" download class="btn">Download EPUB</a>
+        </div>
+        <div class="stats-strip">
+          <div class="stat"><strong>10</strong><span>Indian Regions</span></div>
+          <div class="stat"><strong>30 + 6</strong><span>Dal &amp; PB Protocols</span></div>
+          <div class="stat"><strong>90 sec</strong><span>Freezer to Plate</span></div>
+          <div class="stat"><strong>₹44 / $1.55</strong><span>Per Complete Meal</span></div>
+        </div>
+      </div>
+      <div class="cover-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 925" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Dal Matrix Book Cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1410"/>
+      <stop offset="55%" stop-color="#281a12"/>
+      <stop offset="100%" stop-color="#140f0c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e05a1e"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="650" height="925" fill="url(#bg)"/>
+  <g stroke="#3d2c22" stroke-width="1" opacity="0.55">
+    <line x1="65" y1="0" x2="65" y2="925"/><line x1="195" y1="0" x2="195" y2="925"/>
+    <line x1="325" y1="0" x2="325" y2="925"/><line x1="455" y1="0" x2="455" y2="925"/>
+    <line x1="585" y1="0" x2="585" y2="925"/>
+    <line x1="0" y1="120" x2="650" y2="120"/><line x1="0" y1="530" x2="650" y2="530"/>
+    <line x1="0" y1="790" x2="650" y2="790"/>
+  </g>
+  <rect x="65" y="72" width="110" height="6" rx="3" fill="url(#accent)"/>
+  <text x="65" y="106" fill="#f59e0b" font-family="Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="3">A CULINARY SYSTEMS MONOGRAPH</text>
+  <text x="65" y="215" fill="#faf5ee" font-family="Inter Display, Inter, sans-serif" font-size="76" font-weight="900" letter-spacing="-2">THE DAL</text>
+  <text x="65" y="295" fill="#ea580c" font-family="Inter Display, Inter, sans-serif" font-size="76" font-weight="900" letter-spacing="-2">MATRIX</text>
+  <text x="65" y="346" fill="#e5d8c8" font-family="Bitstream Charter, Georgia, serif" font-size="21" font-style="italic">Modular Indian Legume Engineering, Regional</text>
+  <text x="65" y="376" fill="#e5d8c8" font-family="Bitstream Charter, Georgia, serif" font-size="21" font-style="italic">Flavor Pairing &amp; Freezer-to-Microwave Meals</text>
+  <g transform="translate(65, 425)">
+    <rect x="0" y="0" width="122" height="82" rx="10" fill="#2f2018" stroke="#ea580c" stroke-width="2"/>
+    <text x="14" y="30" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T1</text>
+    <text x="14" y="54" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Silky Whip</text>
+    <text x="14" y="71" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Hummus velvet</text>
+
+    <rect x="134" y="0" width="122" height="82" rx="10" fill="#3a2316" stroke="#f59e0b" stroke-width="2"/>
+    <text x="148" y="30" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T2</text>
+    <text x="148" y="54" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Rustic Smash</text>
+    <text x="148" y="71" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">All-purpose MVP</text>
+
+    <rect x="268" y="0" width="122" height="82" rx="10" fill="#2f2018" stroke="#65a30d" stroke-width="2"/>
+    <text x="282" y="30" fill="#a3e635" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T3</text>
+    <text x="282" y="54" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Al-Dente</text>
+    <text x="282" y="71" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Bouncy chaat</text>
+
+    <rect x="402" y="0" width="122" height="82" rx="10" fill="#2f2018" stroke="#d97706" stroke-width="2"/>
+    <text x="416" y="30" fill="#fbbf24" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">T4</text>
+    <text x="416" y="54" fill="#faf5ee" font-family="Inter, sans-serif" font-size="13" font-weight="700">Crisp Crumble</text>
+    <text x="416" y="71" fill="#b7a492" font-family="Inter, sans-serif" font-size="11">Dry bhuna bite</text>
+  </g>
+  <rect x="65" y="560" width="520" height="86" rx="10" fill="#231914" stroke="#4d392d" stroke-width="1.5"/>
+  <text x="85" y="592" fill="#f59e0b" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="700">THE 5-LAYER LEGO ARCHITECTURE</text>
+  <text x="85" y="622" fill="#faf5ee" font-family="DejaVu Sans Mono, monospace" font-size="14">BYOC Carb + Barrier + Dal (T1–T4) + Flavor + Crunch</text>
+  <text x="65" y="698" fill="#e5d8c8" font-family="Inter, sans-serif" font-size="14.5" font-weight="700">10 INDIAN REGIONS · 30 LEGUME PROTOCOLS · 6 PB BUILDS</text>
+  <text x="65" y="726" fill="#b7a492" font-family="Inter, sans-serif" font-size="13">Mumbai · Maharashtra · Bengaluru · Chennai · Delhi</text>
+  <text x="65" y="748" fill="#b7a492" font-family="Inter, sans-serif" font-size="13">Gujarat · Bengal · Hyderabad/Andhra · Kerala · Northeast</text>
+  <rect x="65" y="815" width="520" height="2" fill="#4d392d"/>
+  <text x="65" y="855" fill="#faf5ee" font-family="Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="0.5">Bring Your Own Carb. We Engineered the Other Half.</text>
+  <text x="65" y="882" fill="#9c8978" font-family="DejaVu Sans Mono, monospace" font-size="12">DUAL EDITION (INDIA ₹ / ABROAD $) · FREEZER-TO-MICROWAVE SPEC</text>
+</svg></div>
+    </section>
+
+    <section aria-labelledby="pillars-head">
+      <h2 id="pillars-head" style="font-size:1.3rem;margin:0 0 0.5rem;">Why The Dal Matrix Works</h2>
+      <div class="pillars">
+        <article class="pillar">
+          <h3>Legumes as the Indian Avocado</h3>
+          <p>40–50% more protein per calorie than peanut butter, 5× the fiber, complete amino-acid synergy with bread/rice, and 4 engineered textures (<code>T1</code>–<code>T4</code>).</p>
+        </article>
+        <article class="pillar">
+          <h3>Negative Food Pairing</h3>
+          <p>Grounded in computational gastronomy (Jain, Rakhi &amp; Bagler, 2015): clean legume base + creamy bridge + sharp pan-Indian flavor bombs + dry crunch.</p>
+        </article>
+        <article class="pillar">
+          <h3>Freeze–Thaw Engineered</h3>
+          <p>Anti-syneresis Trail Test, 1.5 cm rapid-freeze slabs, and post-nuke aromatic stir-ins so toast never gets soggy and aromas never steam off.</p>
+        </article>
+        <article class="pillar">
+          <h3>Cookbook + Commercial Spec</h3>
+          <p>Works as a 45-minute Sunday student meal-prep protocol <em>and</em> includes a complete 3-sachet pre-packed frozen CPG kit spec &amp; COGS model.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="toc-head">
+      <h2 id="toc-head" style="font-size:1.3rem;margin:0 0 0.85rem;">Explore All 16 Chapters</h2>
+      <div class="toc-grid">
+        <article class="toc-card"><h3>Core Lab</h3><ul><li><a href="book.html#ch01"><span class="num">01</span><span>Part I: The Manifesto &amp; The Lab Manual</span></a></li><li><a href="book.html#ch02"><span class="num">02</span><span>Part II: The Legume Texture Engine</span></a></li><li><a href="book.html#ch03"><span class="num">03</span><span>Part III: The Regional Flavor Engine &amp; Crunch Vault</span></a></li><li><a href="book.html#ch04"><span class="num">04</span><span>Part IV: The BYOC (&#x27;Lego&#x27;) Carb Playbook</span></a></li></ul></article><article class="toc-card"><h3>Regional Blueprints</h3><ul><li><a href="book.html#ch05"><span class="num">05</span><span>Part V-A: Mumbai</span></a></li><li><a href="book.html#ch06"><span class="num">06</span><span>Part V-B: Maharashtra</span></a></li><li><a href="book.html#ch07"><span class="num">07</span><span>Part V-C: Bengaluru / Karnataka</span></a></li><li><a href="book.html#ch08"><span class="num">08</span><span>Part V-D: Chennai / Tamil Nadu</span></a></li><li><a href="book.html#ch09"><span class="num">09</span><span>Part V-E: Delhi / North</span></a></li><li><a href="book.html#ch10"><span class="num">10</span><span>Part V-F: Gujarat</span></a></li><li><a href="book.html#ch11"><span class="num">11</span><span>Part V-G: Bengal</span></a></li><li><a href="book.html#ch12"><span class="num">12</span><span>Part V-H: Hyderabad / Andhra</span></a></li><li><a href="book.html#ch13"><span class="num">13</span><span>Part V-I: Kerala</span></a></li><li><a href="book.html#ch14"><span class="num">14</span><span>Part V-J: Northeast India</span></a></li></ul></article><article class="toc-card"><h3>Systems &amp; Execution</h3><ul><li><a href="book.html#ch15"><span class="num">15</span><span>Part VI: The Peanut Butter Redemption Appendix</span></a></li><li><a href="book.html#ch16"><span class="num">16</span><span>Part VII: Sunday Prep &amp; Commercial Frozen-Kit Spec</span></a></li></ul></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <strong>The Dal Matrix</strong> · Bring Your Own Carb. We Engineered the Other Half. · <a href="https://github.com/darshanpandit/the-dal-matrix">View Source on GitHub</a>
+  </footer>
+  <script>
+const themeBtn = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('dal-matrix-theme');
+if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+if (themeBtn) {
+  const syncLabel = () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    themeBtn.textContent = cur === 'dark' ? '☀ Light' : '☾ Dark';
+    themeBtn.setAttribute('aria-pressed', cur === 'dark' ? 'true' : 'false');
+  };
+  syncLabel();
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('dal-matrix-theme', next);
+    syncLabel();
+  });
+}
+</script>
+</body>
+</html>

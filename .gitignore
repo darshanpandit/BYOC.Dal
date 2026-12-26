@@ -1,0 +1,8 @@
+# Build temp / OS files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+/tmp/
+*.log
+dist/The_Dal_Matrix.html
