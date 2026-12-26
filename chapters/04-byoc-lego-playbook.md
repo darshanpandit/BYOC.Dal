@@ -69,4 +69,4 @@ If you ever offer optional carb add-ons alongside pre-packed frozen lentil kits,
 
 ---
 
-Now let us roll through all six remaining regional labs—**Maharashtra, Bengaluru, Chennai, Delhi, Gujarat, and Bengal**—bringing our library to **21 complete, tested regional blueprints**.
+Now let us roll through all ten regional labs—**Mumbai, Maharashtra, Bengaluru, Chennai, Delhi, Gujarat, Bengal, Hyderabad/Andhra, Kerala, and Northeast India**—giving you **30 complete, tested regional blueprints**.

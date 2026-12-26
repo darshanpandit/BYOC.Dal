@@ -7,7 +7,7 @@
 
 ## 3.1 The 14-Item Master Spice & Pantry Starter Kit
 
-You do **not** need 47 half-expired spice jars cluttering a dorm shelf to cook all seven regions in this book. Thanks to overlapping Indian spice grammar (with a few surgical regional signatures), **14 core shelf-stable items** unlock over 90% of the entire book:
+You do **not** need 47 half-expired spice jars cluttering a dorm shelf to cook all ten regions in this book. Thanks to overlapping Indian spice grammar (with a few surgical regional signatures), **14 core shelf-stable items** unlock over 90% of the entire book:
 
 | Category | The Essential 14 | Why It Earns Its Shelf Space |
 | :--- | :--- | :--- |

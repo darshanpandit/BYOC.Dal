@@ -94,11 +94,11 @@ Inspired by Samin Nosrat's *Salt, Fat, Acid, Heat* (2017) and Nik Sharma's *The 
   [ Layer 0: CARB VESSEL ]     ← Bring Your Own Carb (toast, pav, dosa, paratha, poha, wrap, rice)
 ```
 
-Notice what happens when you hold just **3 legume textures**, **7 regional flavor engines**, **4 crunch profiles**, and **6 carb vessels** in your head:
+Notice what happens when you hold just **4 legume textures**, **10 regional flavor engines**, **4 crunch profiles**, and **6 carb vessels** in your head:
 
-$$3 \times 7 \times 4 \times 6 = \mathbf{504\text{ distinct meals}}$$
+$$4 \times 10 \times 4 \times 6 = \mathbf{960\text{ distinct meals}}$$
 
-You do not need 504 recipes. You need **4 texture protocols** and **7 pantry flavor engines**. Everything else is Lego.
+You do not need 960 recipes. You need **4 texture protocols** and **10 pantry flavor engines**. Everything else is Lego.
 
 ---
 

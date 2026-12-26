@@ -122,7 +122,7 @@ Before calling a single co-packer or buying 10,000 pouches, validate real demand
 
 ## Epilogue: Go Break the Rules
 
-You now hold the complete system: **5 layers, 8 legumes, 4 engineered textures, 7 regional flavor engines, 4 crunch vaults, 6 carb vessels, 21 regional blueprints, 6 peanut-butter emergency builds, and a commercial spec sheet.**
+You now hold the complete system: **5 layers, 8 legumes, 4 engineered textures, 10 regional flavor engines, 4 crunch vaults, 6 carb vessels, 30 regional blueprints, 6 peanut-butter emergency builds, and a commercial spec sheet.**
 
 Start by cooking just **one** Sunday batch—maybe `MUM-01` or `KOL-02`—and freezing four flat slabs. On Tuesday night, when you are exhausted, staring at two slices of bread or a frozen paratha, pull one slab out of the freezer. Ninety seconds later, when your kitchen smells like Dadar station or Ballygunge and you have exactly one spoon to wash, you'll know the system works.
 
